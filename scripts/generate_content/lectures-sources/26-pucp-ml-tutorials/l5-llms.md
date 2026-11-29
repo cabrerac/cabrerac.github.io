@@ -1,7 +1,7 @@
 ---
 course_code: 26-pucp-ml-tutorials
 title: Large Language Models
-description: This lecture will introduce the different mechanisms to work with Large Language Models (LLMs). We will explore three main approaches to customise LLMs such as prompt engineering, retrieval augmented generation, fine tuning, and models distillation.
+description: This lecture will introduce the different mechanisms to work with Large Language Models (LLMs). We will explore prompt engineering, retrieval-augmented generation, fine-tuning, and model distillation.
 session: 5
 start_time: 10:00 am
 end_time: 1:00 pm
@@ -39,15 +39,15 @@ notebook_description: Práctica de sesión 5. Prompting, RAG en memoria y contra
 
 <!-- SLIDES: -->
 
-<!-- SLIDES: -->
-
-# Fine-Tuning
+# LLMs Fine-Tuning
 
 <!-- end SLIDES: -->
 
 {% include _snippets/llm-fine-tuning.md %}
 
-# LLM Clients and APIs
+<!-- SLIDES: -->
+
+# LLMs as Services
 
 <!-- end SLIDES: -->
 
@@ -55,7 +55,7 @@ notebook_description: Práctica de sesión 5. Prompting, RAG en memoria y contra
 
 <!-- SLIDES: -->
 
-# Prompting
+# Prompt Engineering
 
 <!-- end SLIDES: -->
 
@@ -63,7 +63,7 @@ notebook_description: Práctica de sesión 5. Prompting, RAG en memoria y contra
 
 <!-- SLIDES: -->
 
-# Retrieval
+# Retrieval-Augmented Generation
 
 <!-- end SLIDES: -->
 
@@ -71,7 +71,7 @@ notebook_description: Práctica de sesión 5. Prompting, RAG en memoria y contra
 
 <!-- SLIDES: -->
 
-# Distillation
+# Knowledge Distillation
 
 <!-- end SLIDES: -->
 
@@ -79,7 +79,7 @@ notebook_description: Práctica de sesión 5. Prompting, RAG en memoria y contra
 
 <!-- SLIDES: -->
 
-# Code Generation
+# LLMs for Code Generation
 
 <!-- end SLIDES: -->
 

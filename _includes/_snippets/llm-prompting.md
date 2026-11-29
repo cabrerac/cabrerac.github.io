@@ -1,18 +1,18 @@
 <!-- SLIDES: -->
 
-## Large Language Models (LLMs)
+## Prompt Engineering
 
 <div class="rows" style="height: 100%">
     <div class="row" style="height: 100%">
         <div class="columns" style="width: 100%">
             <div class="column vertical-middle text-left" style="width: 100%">
-            <p><b>Prompt Engineering</b> is a lightweight alternative to fine-tuning and RAG. Instead of changing model weights or building a retrieval pipeline, we craft <em>instructions, examples, and constraints</em> (the "prompt") so that a frozen LLM performs the desired task.</p>
+            <p><b>Prompt Engineering</b> is a lightweight alternative for using LLMs. We craft <em>instructions, examples, and constraints</em> (i.e., the "prompt") so that an LLM performs the desired task <a href="https://arxiv.org/abs/2005.14165">(Brown et al., 2020)</a>.</p>
             </div>
         </div>
     </div>
 </div>
 
-## Large Language Models (LLMs)
+## Prompt Engineering
 
 <div class="rows" style="height: 100%">
     <div class="row" style="height: 100%">
@@ -36,7 +36,7 @@
     </div>
 </div>
 
-## Large Language Models (LLMs)
+## Prompt Engineering
 
 <div class="rows" style="height: 100%">
     <div class="row" style="height: 100%">
@@ -74,7 +74,7 @@ ARTICLE
     </div>
 </div>
 
-## Large Language Models (LLMs)
+## Prompt Engineering
 
 <div class="rows" style="height: 100%">
     <div class="row" style="height: 100%">
@@ -82,8 +82,10 @@ ARTICLE
             <div class="column vertical-middle text-left" style="width: 50%">
                 <p><b>What you need</b></p>
                 <ul>
-                    <li>No new training set. Zero examples, or a handful written in the prompt.</li>
-                    <li>One call to the server. The weights stay frozen.</li>
+                    <li>No training set. Zero to about 5 examples in the prompt.</li>
+                    <li>A token is about 4 characters. A short prompt is a few hundred tokens. Five examples can reach a few thousand.</li>
+                    <li>Providers bill the prompt and the reply. A short reply is a few hundred tokens.</li>
+                    <li>No GPU if you call a server. Running a 7 billion parameter model locally needs one GPU with 16 GB of memory, and the weights stay frozen.</li>
                 </ul>
             </div>
             <div class="column vertical-middle text-left" style="width: 50%">

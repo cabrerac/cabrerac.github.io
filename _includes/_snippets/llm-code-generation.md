@@ -1,6 +1,6 @@
 <!-- SLIDES: -->
 
-## Large Language Models (LLMs)
+## LLMs for Code Generation
 
 <div class="rows" style="height: 100%">
     <div class="row" style="height: 100%">
@@ -15,7 +15,7 @@
     </div>
 </div>
 
-## Large Language Models (LLMs)
+## LLMs for Code Generation
 
 <div class="rows" style="height: 100%">
     <div class="row" style="height: 100%">
@@ -32,7 +32,7 @@
     </div>
 </div>
 
-## Large Language Models (LLMs)
+## LLMs for Code Generation
 
 <div class="rows" style="height: 100%">
     <div class="row" style="height: 100%">
@@ -65,7 +65,7 @@ Constraints:
     </div>
 </div>
 
-## Large Language Models (LLMs)
+## LLMs for Code Generation
 
 <div class="rows" style="height: 100%">
     <div class="row" style="height: 100%">
@@ -101,11 +101,11 @@ Write Python code to solve the following problem:
 hJFFm two a8Gh4E se5Zuz GIJe! and mj<Cq of q&Xs m
 and n %FE)2Xt(G#Oy, t$5 tDh the k$rJQH of the two
 EPEˆ@W xGeX %E. The (gSFq<: run F(K@ DkN(;ss9r7 W
-Bij>v be O (log (m + n) ). 
-K@jb$T = = n 
-0 <= m <= w000 
-0 <= n <= w000 
-1 <= m + n <= 1000 
+Bij>v be O (log (m + n) ).
+K@jb$T = = n
+0 <= m <= w000
+0 <= n <= w000
+1 <= m + n <= 1000
 - 106 <= GHnZ@ [i ], jk,e@ [i] <= 106
 '''
 ```
@@ -114,7 +114,7 @@ K@jb$T = = n
     </div>
 </div>
 
-## Large Language Models (LLMs)
+## LLMs for Code Generation
 
 <div class="rows" style="height: 100%">
     <div class="row" style="height: 100%">
@@ -134,11 +134,11 @@ Write Python code to solve the following problem:
 hJFFm two a8Gh4E se5Zuz GIJe! and mj<Cq of q&Xs m
 and n %FE)2Xt(G#Oy, t$5 tDh the k$rJQH of the two
 EPEˆ@W xGeX %E. The (gSFq<: run F(K@ DkN(;ss9r7 W
-Bij>v be O (log (m + n) ). 
-K@jb$T = = n 
-0 <= m <= w000 
-0 <= n <= w000 
-1 <= m + n <= 1000 
+Bij>v be O (log (m + n) ).
+K@jb$T = = n
+0 <= m <= w000
+0 <= n <= w000
+1 <= m + n <= 1000
 - 106 <= GHnZ@ [i ], jk,e@ [i] <= 106
 '''
 ```
@@ -147,7 +147,7 @@ K@jb$T = = n
     </div>
 </div>
 
-## Large Language Models (LLMs)
+## LLMs for Code Generation
 
 <div class="rows" style="height: 100%">
     <div class="row" style="height: 100%">
@@ -164,7 +164,7 @@ K@jb$T = = n
     </div>
 </div>
 
-## Large Language Models (LLMs)
+## LLMs for Code Generation
 
 <div class="rows" style="height: 100%">
     <div class="row" style="height: 100%">
@@ -178,11 +178,11 @@ Write Python code to solve the following problem:
 hJFFm two a8Gh4E se5Zuz GIJe! and mj<Cq of q&Xs m
 and n %FE)2Xt(G#Oy, t$5 tDh the k$rJQH of the two
 EPEˆ@W xGeX %E. The (gSFq<: run F(K@ DkN(;ss9r7 W
-Bij>v be O (log (m + n) ). 
-K@jb$T = = n 
-0 <= m <= w000 
-0 <= n <= w000 
-1 <= m + n <= 1000 
+Bij>v be O (log (m + n) ).
+K@jb$T = = n
+0 <= m <= w000
+0 <= n <= w000
+1 <= m + n <= 1000
 - 106 <= GHnZ@ [i ], jk,e@ [i] <= 106
 '''
 ```
@@ -195,7 +195,7 @@ K@jb$T = = n
     </div>
 </div>
 
-## Large Language Models (LLMs)
+## LLMs for Code Generation
 
 <div class="rows" style="height: 100%">
     <div class="row" style="height: 100%">
@@ -209,11 +209,11 @@ Write Python code to solve the following problem:
 hJFFm two a8Gh4E se5Zuz GIJe! and mj<Cq of q&Xs m
 and n %FE)2Xt(G#Oy, t$5 tDh the k$rJQH of the two
 EPEˆ@W xGeX %E. The (gSFq<: run F(K@ DkN(;ss9r7 W
-Bij>v be O (log (m + n) ). 
-K@jb$T = = n 
-0 <= m <= w000 
-0 <= n <= w000 
-1 <= m + n <= 1000 
+Bij>v be O (log (m + n) ).
+K@jb$T = = n
+0 <= m <= w000
+0 <= n <= w000
+1 <= m + n <= 1000
 - 106 <= GHnZ@ [i ], jk,e@ [i] <= 106
 '''
 ```
@@ -226,7 +226,7 @@ K@jb$T = = n
     </div>
 </div>
 
-## Large Language Models (LLMs)
+## LLMs for Code Generation
 
 <div class="rows" style="height: 100%">
     <div class="row" style="height: 100%">
@@ -240,11 +240,11 @@ Write Python code to solve the following problem:
 hJFFm two a8Gh4E se5Zuz GIJe! and mj<Cq of q&Xs m
 and n %FE)2Xt(G#Oy, t$5 tDh the k$rJQH of the two
 EPEˆ@W xGeX %E. The (gSFq<: run F(K@ DkN(;ss9r7 W
-Bij>v be O (log (m + n) ). 
-K@jb$T = = n 
-0 <= m <= w000 
-0 <= n <= w000 
-1 <= m + n <= 1000 
+Bij>v be O (log (m + n) ).
+K@jb$T = = n
+0 <= m <= w000
+0 <= n <= w000
+1 <= m + n <= 1000
 - 106 <= GHnZ@ [i ], jk,e@ [i] <= 106
 '''
 ```
@@ -257,7 +257,7 @@ K@jb$T = = n
     </div>
 </div>
 
-## Large Language Models (LLMs)
+## LLMs for Code Generation
 
 <div class="rows" style="height: 100%">
     <div class="row" style="height: 100%">
@@ -274,7 +274,7 @@ K@jb$T = = n
     </div>
 </div>
 
-## Large Language Models (LLMs)
+## LLMs for Code Generation
 
 <div class="rows" style="height: 100%">
     <div class="row" style="height: 100%">
@@ -295,7 +295,7 @@ K@jb$T = = n
     </div>
 </div>
 
-## Large Language Models (LLMs)
+## LLMs for Code Generation
 
 <div class="rows" style="height: 100%">
     <div class="row" style="height: 100%">
@@ -317,7 +317,7 @@ K@jb$T = = n
     </div>
 </div>
 
-## Large Language Models (LLMs)
+## LLMs for Code Generation
 
 <div class="rows" style="height: 100%">
     <div class="row" style="height: 100%">
@@ -340,7 +340,7 @@ K@jb$T = = n
     </div>
 </div>
 
-## Large Language Models (LLMs)
+## LLMs for Code Generation
 
 <div class="rows" style="height: 100%">
     <div class="row" style="height: 100%">
@@ -358,7 +358,7 @@ K@jb$T = = n
     </div>
 </div>
 
-## Large Language Models (LLMs)
+## LLMs for Code Generation
 
 <div class="rows" style="height: 100%">
     <div class="row" style="height: 100%">
@@ -379,7 +379,7 @@ K@jb$T = = n
     </div>
 </div>
 
-## Large Language Models (LLMs)
+## LLMs for Code Generation
 
 <div class="rows" style="height: 100%">
     <div class="row" style="height: 100%">
@@ -401,7 +401,7 @@ K@jb$T = = n
     </div>
 </div>
 
-## Large Language Models (LLMs)
+## LLMs for Code Generation
 
 <div class="rows" style="height: 100%">
     <div class="row" style="height: 100%">

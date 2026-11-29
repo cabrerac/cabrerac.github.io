@@ -27,7 +27,7 @@
             <div class="column vertical-middle text-center" style="width: 50%">
                 <p><b>Retrieval</b></p>
                 <img class="external-svg" src="{{ site.url }}/assets/media/diagrams/rag-process.svg" alt="RAG Process" style="max-height: 280px; max-width: 100%; width: auto;">
-                <p>Approved notes placed in the prompt</p>
+                <p>Context placed in the prompt</p>
             </div>
             <div class="column vertical-middle text-center" style="width: 50%">
                 <p><b>Distillation</b></p>

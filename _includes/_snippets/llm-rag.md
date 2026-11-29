@@ -1,18 +1,18 @@
 <!-- SLIDES: -->
 
-## Large Language Models (LLMs)
+## Retrieval-Augmented Generation
 
 <div class="rows" style="height: 100%">
     <div class="row" style="height: 100%">
         <div class="columns" style="width: 100%">
             <div class="column vertical-middle text-left" style="width: 100%">
-            <p><b>Retrieval-Augmented Generation (RAG)</b> is an alternative to fine-tuning that combines pre-trained LLMs with external knowledge sources. Instead of adapting the model to a specific domain, RAG retrieves relevant information from a database or knowledge base to enhance the model's responses in real-time.</p>
+            <p><b>Retrieval-Augmented Generation (RAG)</b> combines LLMs with external knowledge sources. Instead of adapting the model to a specific domain, RAG retrieves relevant information from a database or knowledge base to enhance the model's responses in real-time <a href="https://arxiv.org/abs/2005.11401">(Lewis et al., 2020)</a>.</p>
             </div>
         </div>
     </div>
 </div>
 
-## Large Language Models (LLMs)
+## Retrieval-Augmented Generation
 
 <div class="rows" style="height: 100%">
     <div class="row" style="height: 100%">
@@ -36,7 +36,7 @@
     </div>
 </div>
 
-## Large Language Models (LLMs)
+## Retrieval-Augmented Generation
 
 <div class="rows" style="height: 100%">
     <div class="row" style="height: 100%">
@@ -52,7 +52,6 @@ respuesta = preguntar(
     [{"role": "user", "content": pedido}],
 )
 ```
-                <p>A miss is a bad note. The model is not more careful because a note was attached.</p>
             </div>
             <div class="column vertical-middle text-left" style="width: 50%">
                 <img class="external-svg" src="{{ site.url }}/assets/media/diagrams/rag-process.svg" alt="RAG Process" style="height: 500px">
@@ -62,7 +61,7 @@ respuesta = preguntar(
     </div>
 </div>
 
-## Large Language Models (LLMs)
+## Retrieval-Augmented Generation
 
 <div class="rows" style="height: 100%">
     <div class="row" style="height: 100%">
@@ -70,9 +69,10 @@ respuesta = preguntar(
             <div class="column vertical-middle text-left" style="width: 50%">
                 <p><b>What you need</b></p>
                 <ul>
-                    <li>The notes you already trust, from one page to a collection.</li>
-                    <li>No new labels, and no change to the weights.</li>
-                    <li>A retrieval step, then one call.</li>
+                    <li><b>Small set:</b> about 10 to 100 pages, a few megabytes. A page is about 700 tokens.</li>
+                    <li><b>Large set:</b> about a million short passages, 1 to 10 GB of text.</li>
+                    <li>No training and no new labels. Embedding a million passages takes a few hours on one GPU.</li>
+                    <li>Providers bill the prompt, the retrieved notes, and the reply. Two short notes add about 500 to 1,000 tokens. The rest of the set stays stored.</li>
                 </ul>
             </div>
             <div class="column vertical-middle text-left" style="width: 50%">

@@ -5,6 +5,9 @@
 #### Papers and Reports
 
 - [Brown, T., et al. (2020). Language models are few-shot learners](https://arxiv.org/abs/2005.14165)
+- [Howard, J., and Ruder, S. (2018). Universal Language Model Fine-tuning for Text Classification](https://arxiv.org/abs/1801.06146)
+- [Hu, E., et al. (2021). LoRA: Low-Rank Adaptation of Large Language Models](https://arxiv.org/abs/2106.09685)
+- [Hinton, G., Vinyals, O., and Dean, J. (2015). Distilling the Knowledge in a Neural Network](https://arxiv.org/abs/1503.02531)
 - [Lewis, P., et al. (2020). Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks](https://arxiv.org/abs/2005.11401)
 - [Ouyang, L., et al. (2022). Training language models to follow instructions with human feedback](https://arxiv.org/abs/2203.02155)
 - [Cabrera, C., et al. (2025). The Systems Engineering approach in times of Large Language Models](https://scholarspace.manoa.hawaii.edu/items/ccd98c8b-bb61-4a86-9cd4-4719078d028f)

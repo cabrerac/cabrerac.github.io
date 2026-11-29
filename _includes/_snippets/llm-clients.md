@@ -1,6 +1,6 @@
 <!-- SLIDES: -->
 
-## Clients and APIs
+## LLMs as Services
 
 <div class="rows" style="height: 100%">
     <div class="row" style="height: 100%">
@@ -20,7 +20,7 @@
     </div>
 </div>
 
-## Clients and APIs
+## LLMs as Services
 
 <div class="rows" style="height: 100%">
     <div class="row" style="height: 100%">
