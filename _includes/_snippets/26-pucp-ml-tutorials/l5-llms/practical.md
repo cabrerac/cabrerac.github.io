@@ -36,7 +36,7 @@ from transformers import AutoTokenizer  # tokenizador que acompaña al modelo
 
 La semana pasada `Qwen/Qwen2.5-0.5B` leía un texto y daba la probabilidad del siguiente token. No cambiamos sus pesos. Hoy seguimos con ese mismo modelo.
 
-Un ajuste completo modificaría cada peso. En las diapositivas, un modelo de 7 mil millones de parámetros pide una GPU con 80 GB de memoria para ese ajuste. Este modelo tiene unos 500 millones de parámetros. LoRA deja esos pesos quietos y entrena dos matrices delgadas junto a la atención. Unos pocos ejemplos alcanzan para ver el cambio. La escala de las diapositivas, miles de ejemplos y una GPU con 24 GB, es la de un ajuste de trabajo.
+Un ajuste completo modificaría cada peso. En las diapositivas, un modelo de 7 mil millones de parámetros pide una GPU con 80 GB de memoria para ese ajuste. Este modelo tiene unos 500 millones de parámetros. El ajuste ligero se llama LoRA. Lo definimos justo antes de usarlo. Unos pocos ejemplos alcanzan para ver el cambio. La escala de las diapositivas, miles de ejemplos y una GPU con 24 GB, es la de un ajuste de trabajo.
 
 Los datos son preguntas sobre inspección, sensores y modelos predictivos, con la frase que queremos como respuesta. La tarea es pasar de una continuación libre a esa frase.
 
@@ -121,19 +121,24 @@ def responder(modelo, tokenizador, pregunta):
         )
     nuevo = salida[0, entrada["input_ids"].shape[1]:]  # descarta el arranque y se queda con lo generado
     return tokenizador.decode(nuevo, skip_special_tokens=True).strip()  # texto de la respuesta
+```
 
+La pregunta nueva no está entre los ocho ejemplos. Esta lectura es el punto de partida. Después del ajuste repetimos la misma pregunta.
 
+```python
 antes = responder(modelo, tokenizador, pregunta_nueva)
 print("antes del ajuste:", antes)
 ```
 
-### Las dos matrices
+### LoRA
 
-`agregar_lora` congela el modelo y añade dos matrices delgadas en las proyecciones de atención `q_proj` y `v_proj`. El rango 8 es el grosor de esas matrices. Casi todos los pesos quedan como estaban.
+LoRA significa Low-Rank Adaptation, adaptación de rango bajo. Es el ajuste ligero de esta parte.
 
-`codificar_par` pega la pregunta y la respuesta en un solo texto. La pérdida vale solo en los tokens de la respuesta. Los tokens de la pregunta van con etiqueta `-100` y no empujan los pesos.
+Una capa del decodificador multiplica el texto por una matriz grande. Esa matriz queda congelada. LoRA le suma dos matrices angostas. El rango es el grosor de esas matrices. Aquí es 8, así que tienen pocas columnas. Solo ellas reciben gradiente. Casi todos los pesos siguen siendo los de la sesión 4, y por eso el ajuste cabe en este cuaderno.
 
-`ajustar` recorre los pares tres veces. En cada par calcula la pérdida, el gradiente y un paso pequeño de las matrices nuevas. Imprime la pérdida media de cada pasada. Tiene que bajar.
+### Agregar las matrices
+
+`agregar_lora` hace ese cambio en el modelo que ya cargamos. Las matrices entran en dos proyecciones de la atención, `q_proj` y `v_proj`. El resto queda congelado. La función todavía no entrena. Solo deja las matrices listas.
 
 ```python
 def agregar_lora(modelo):
@@ -154,8 +159,13 @@ def agregar_lora(modelo):
         target_modules=["q_proj", "v_proj"],  # dos proyecciones de la atención
     )
     return get_peft_model(modelo, configuracion)  # congela el resto y deja las matrices a la vista
+```
 
+### La pérdida solo en la respuesta
 
+El modelo sigue prediciendo el token siguiente, como la semana pasada. `codificar_par` pega la pregunta y la respuesta en un solo texto. La pregunta ya la escribimos nosotros, así que no hace falta aprenderla. Sus tokens llevan la etiqueta `-100` y no empujan los pesos. La pérdida cuenta solo los tokens de la respuesta.
+
+```python
 def codificar_par(pregunta, respuesta, tokenizador):
     """Codifica un par y pone la pérdida solo en la respuesta.
 
@@ -179,8 +189,13 @@ def codificar_par(pregunta, respuesta, tokenizador):
         "attention_mask": torch.ones_like(input_ids),  # todos los tokens cuentan
         "labels": torch.tensor([etiquetas]),
     }
+```
 
+### Cuántos pesos se mueven
 
+`contar_pesos` separa los números que reciben gradiente de los que quedan quietos. Lo usamos para ver que las matrices nuevas son una parte pequeña del decodificador. Todavía no da un paso de entrenamiento.
+
+```python
 def contar_pesos(modelo):
     """Cuenta los pesos entrenables y el total.
 
@@ -197,8 +212,13 @@ def contar_pesos(modelo):
         if parametro.requires_grad:
             entrenables = entrenables + parametro.numel()
     return entrenables, totales
+```
 
+### El paso de entrenamiento
 
+`ajustar` recorre los ocho pares tres veces. En cada par arma el lote con `codificar_par`, calcula la pérdida, el gradiente y un paso pequeño. El optimizador solo ve las matrices de LoRA. Al final de cada pasada imprime la pérdida media. Tiene que bajar. Después deja el modelo otra vez en modo de lectura, para poder generar.
+
+```python
 def ajustar(modelo, tokenizador, pares, epocas):
     """Entrena las matrices LoRA con los pares pregunta y respuesta.
 
@@ -235,8 +255,13 @@ def ajustar(modelo, tokenizador, pares, epocas):
     modelo.config.use_cache = True  # la generación vuelve a usar la caché
     modelo.eval()  # otra vez solo lectura
     return perdidas
+```
 
+### Correr el ajuste
 
+Las cuatro funciones ya están. Esta celda las usa en orden. Primero agrega las matrices. Después cuenta cuántos pesos se mueven. Luego da las tres pasadas. Al final hace la pregunta nueva otra vez. Los pesos originales siguen congelados. Cambia lo que escriben las matrices nuevas.
+
+```python
 modelo_lora = agregar_lora(modelo)
 entrenables, totales = contar_pesos(modelo_lora)
 print("pesos entrenables:", entrenables)
@@ -260,13 +285,13 @@ print("El ajuste ligero entrena solo las matrices nuevas y la pérdida baja. OK"
 
 El modelo de la parte A cabe en este cuaderno. Un modelo de miles de millones de parámetros, no. Ese modelo vive en un servidor. Nuestro programa es el cliente: arma un pedido y lee la respuesta. La API es el acuerdo de ese pedido. Lleva el nombre del modelo, los mensajes y el texto de vuelta. Los pesos del servidor no se mueven.
 
-El proxy de Cambridge habla el mismo protocolo que OpenAI. Pegue la raíz en `BASE_URL`. Debe terminar en `/v1`. En Colab, cree un secreto llamado `CAMBRIDGE_LLM_API_KEY` con la clave que se entrega en la sesión. No imprima la clave.
+El proxy de Cambridge habla el mismo protocolo que OpenAI. Pegue la raíz en `BASE_URL`. Debe terminar en `/v1`. En Colab, cree un secreto llamado `CAMBRIDGE_LLM_API_KEY` con la clave que se entrega en la sesión.
+
+### La clave
+
+La clave no va en el cuaderno. `leer_clave` la pide al almacén de secretos de Colab. Si esta celda corre fuera de Colab, o el secreto no existe, devuelve None. No imprime la clave.
 
 ```python
-BASE_URL = ""
-SECRET_NAME = "CAMBRIDGE_LLM_API_KEY"
-
-
 def leer_clave(nombre):
     """Lee la clave desde los secretos de Colab.
 
@@ -284,8 +309,15 @@ def leer_clave(nombre):
         return userdata.get(nombre)  # lee el secreto y no lo muestra
     except Exception:
         return None
+```
 
+### El cliente
 
+Con la clave y con `BASE_URL` armamos el cliente. El cliente solo envía mensajes. Los pesos siguen en el servidor. Si falta la clave o la dirección, `client` queda en None y las celdas de abajo no llaman al servidor.
+
+```python
+BASE_URL = ""
+SECRET_NAME = "CAMBRIDGE_LLM_API_KEY"
 clave = leer_clave(SECRET_NAME)
 client = None  # sigue None si no hay proxy, y las llamadas de abajo se omiten
 if not BASE_URL or not clave:
@@ -299,7 +331,7 @@ else:
 
 ### Qué modelos ofrece el proxy
 
-El proxy publica los modelos que esta clave puede usar. Copie uno de los nombres impresos en `MODEL` y vuelva a ejecutar desde la celda siguiente. Ese nombre es el modelo del servidor. No descarga pesos.
+El proxy publica los modelos que esta clave puede usar. `listar_modelos` pide esos nombres. No descarga pesos. Si no hay cliente, devuelve una lista vacía.
 
 ```python
 def listar_modelos(client):
@@ -315,8 +347,11 @@ def listar_modelos(client):
         return []
     pagina = client.models.list()  # el servidor responde con los modelos de esta clave
     return sorted(modelo.id for modelo in pagina.data)
+```
 
+`listar_modelos` no baja pesos. Pide la lista y la imprime. Copie un nombre en la celda de `MODEL`.
 
+```python
 modelos = listar_modelos(client)
 if not modelos:
     print("Sin cliente. No hay lista de modelos.")
@@ -326,13 +361,15 @@ else:
     print("OK")
 ```
 
+Asigne el nombre de uno de los modelos a la variable `MODEL` para que sea utilizado en el resto del cuadernon. Puede cambiar de modelos reasignando esta variable.
+
 ```python
 MODEL = ""
 ```
 
 ### Prompt
 
-`preguntar` envía una lista de mensajes y devuelve el texto. La primera pregunta es la misma de la parte A, sin formato. El servidor contesta con sus pesos tal como están. La segunda llamada no cambia el modelo. Cambia la instrucción: la respuesta solo puede ser SI, NO o NO SE. Esa es la diferencia con el ajuste ligero. Allá movimos matrices. Acá solo cambia el texto del pedido.
+`preguntar` envía una lista de mensajes y devuelve el texto. No toca ningún peso. La diferencia con la parte A es esa. Allá movimos matrices. Acá solo cambia el texto del pedido.
 
 ```python
 def preguntar(client, modelo, mensajes):
@@ -351,12 +388,17 @@ def preguntar(client, modelo, mensajes):
         return None
     respuesta = client.chat.completions.create(model=modelo, messages=mensajes)  # el servidor corre el modelo
     return respuesta.choices[0].message.content  # el texto, sin los pesos
+```
 
+La primera pregunta es la misma de la parte A, sin formato. El servidor contesta con sus pesos tal como están.
 
+```python
 pregunta = "La inspección visual sustituye un ensayo normado?"
 cero = preguntar(client, MODEL, [{"role": "user", "content": pregunta}])
 print("sin formato:", cero)
 ```
+
+La segunda llamada no cambia el modelo. Cambia la instrucción. La respuesta solo puede ser SI, NO o NO SE.
 
 ```python
 con_formato = (
@@ -368,9 +410,11 @@ print("con formato:", preguntar(client, MODEL, [{"role": "user", "content": con_
 
 ### Recuperación
 
-El servidor no tiene nuestras notas de obra. Se las tenemos que poner en el pedido. Primero elegimos cuáles. `recuperar` cuenta palabras compartidas entre la consulta y cada nota, y devuelve las dos con más coincidencias. No es una base vectorial. El conteo deja a la vista por qué una nota gana.
+El servidor no tiene nuestras notas de obra. Se las tenemos que poner en el pedido. Primero elegimos cuáles.
 
-La pregunta de generación pide la frecuencia de calibración. Las notas dicen que la calibración es periódica y no dicen cada cuánto. El pedido obliga a usar solo las notas y a responder NO SE si no alcanzan. Así se ve un fallo de recuperación: la nota correcta no trae el dato, y el modelo no debe inventarlo.
+### Las notas
+
+Son tres frases. Más adelante el pedido solo puede usar las que elijamos. Hablan de inspección, de sensores y de modelos predictivos, el mismo tema de la parte A.
 
 ```python
 notas = [
@@ -378,8 +422,13 @@ notas = [
     "Los sensores acelerométricos requieren calibración periódica.",
     "Un modelo predictivo no aprueba por sí solo un reforzamiento estructural.",
 ]
+```
 
+### Contar palabras compartidas
 
+`recuperar` parte la consulta y cada nota en palabras y cuenta la intersección. Devuelve las dos notas con el número más alto. Un empate respeta el orden de la lista. No es una base vectorial. El conteo se puede revisar a mano, y por eso se ve por qué una nota gana.
+
+```python
 def recuperar(consulta, notas, k=2):
     """Devuelve las notas que comparten más palabras con la consulta.
 
@@ -398,12 +447,21 @@ def recuperar(consulta, notas, k=2):
         reverse=True,
     )
     return ordenadas[:k]
+```
 
+### La nota que gana
 
+La consulta habla de calibración y de sensores. La segunda nota comparte esas palabras. Tiene que quedar primera.
+
+```python
 aciertos = recuperar("calibración de sensores", notas)
 for nota in aciertos:
     print(nota)
 ```
+
+### Preguntar con esas notas
+
+La pregunta pide la frecuencia de calibración. Las notas dicen que la calibración es periódica y no dicen cada cuánto. El pedido obliga a usar solo las notas y a responder NO SE si no alcanzan. Así se ve un fallo de recuperación. La nota correcta no trae el dato, y el modelo no debe inventarlo.
 
 ```python
 contexto = "\n".join("- " + nota for nota in aciertos)  # las notas elegidas, dentro del pedido
@@ -450,7 +508,7 @@ print("estudiante listo. OK")
 
 ### Las etiquetas del profesor
 
-Cada pregunta sale hacia el proxy con el pedido de una frase corta. Si la llamada no se hace, entra la respuesta guardada. Esas cuatro filas son el conjunto de entrenamiento del estudiante.
+Si la llamada al proxy no se hace, hace falta una etiqueta igual. Estas cuatro frases cubren ese caso. Entran solo cuando el profesor no contesta.
 
 ```python
 respuestas_guardadas = {
@@ -460,8 +518,13 @@ respuestas_guardadas = {
     "La inspección visual mide la resistencia del concreto?": "No. La inspección visual no sustituye un ensayo normado.",
 }
 preguntas_profesor = list(respuestas_guardadas)  # el orden de las cuatro preguntas
+```
 
+### La llamada al profesor
 
+`pedir_al_profesor` usa `preguntar`, la misma función del prompt. Pide una frase corta en español. Esa frase será la etiqueta del estudiante. Si no hay cliente o no hay `MODEL`, devuelve None.
+
+```python
 def pedir_al_profesor(client, modelo, pregunta):
     """Pide al proxy una frase corta, que será la etiqueta.
 
@@ -475,8 +538,13 @@ def pedir_al_profesor(client, modelo, pregunta):
     """
     pedido = "Responde en una frase corta, en español.\nPregunta: " + pregunta
     return preguntar(client, modelo, [{"role": "user", "content": pedido}])
+```
 
+### Las cuatro etiquetas
 
+Recorremos las preguntas. Si el profesor contesta, esa frase es la etiqueta. Si no, usamos la respuesta guardada. Imprimimos de dónde salió cada una. La lista `etiquetas` es la que verá el ajuste.
+
+```python
 etiquetas = []  # pares que verá el ajuste
 for pregunta in preguntas_profesor:
     texto = pedir_al_profesor(client, MODEL, pregunta)  # None si no hay proxy
@@ -513,16 +581,5 @@ assert perdidas_destilacion[-1] < perdidas_destilacion[0]  # la pérdida baja mi
 assert llamo_al_profesor_en_la_prueba is False  # la pregunta de prueba no sale al proxy
 print("El estudiante imita al profesor y responde solo. OK")
 ```
-
----
-
-## Resumen
-
-| Parte | Qué cambia | Qué usa esta práctica |
-|---|---|---|
-| Ajuste ligero | Dos matrices nuevas junto al modelo de la sesión 4 | Ocho preguntas con la respuesta escrita por nosotros |
-| Prompt | Nada en los pesos | Una instrucción al proxy. La segunda fija el formato SI, NO o NO SE |
-| Recuperación | Nada en los pesos | Tres notas. Entra al pedido la que comparte más palabras |
-| Destilación | Otras matrices, desde los pesos originales | Las frases del proxy como etiquetas. La prueba ya no llama al proxy |
 
 <!-- end NOTEBOOK: -->

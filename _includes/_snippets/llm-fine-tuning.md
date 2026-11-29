@@ -49,7 +49,7 @@
                 </ul>
                 <p><b>Light update</b></p>
                 <ul>
-                    <li>The model stays frozen. LoRA trains two thin matrices beside it.</li>
+                    <li>The model stays frozen. LoRA means Low-Rank Adaptation. Two thin matrices are trained beside the original weights.</li>
                     <li>Instruction tuning is examples of the behaviour you want. Training on those examples updates the weights, or the LoRA matrices.</li>
                 </ul>
             </div>
