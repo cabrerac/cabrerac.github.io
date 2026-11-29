@@ -71,7 +71,7 @@ notebook_description: Práctica de sesión 5. Prompting, RAG en memoria y contra
 
 <!-- SLIDES: -->
 
-# Knowledge Distillation
+# Model Distillation
 
 <!-- end SLIDES: -->
 
