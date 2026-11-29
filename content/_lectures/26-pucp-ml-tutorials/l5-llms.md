@@ -12,10 +12,11 @@ institution: University of Cambridge
 layout: lecture
 lecture_code: l5-llms
 lecture_date: 30/11/2026
-notebook_description: "Pr\xE1ctica de sesi\xF3n 5. Prompting, RAG en memoria y contraste\
-  \ con fine-tuning ligero."
+notebook_description: "Pr\xE1ctica de sesi\xF3n 5. Ajuste ligero del modelo de la\
+  \ sesi\xF3n 4, prompting y recuperaci\xF3n en el proxy de Cambridge, y destilaci\xF3\
+  n con ese proxy como profesor."
 notebook_language: es
-notebook_title: Prompting, RAG y fine-tuning ligero
+notebook_title: "Ajuste ligero, servicios y destilaci\xF3n"
 permalink: /teaching/26-pucp-ml-tutorials/l5-llms/
 position: Assistant Research Professor
 session: 5

@@ -17,8 +17,8 @@ visible: false
 lecture_code: l5-llms
 lecture_date: 30/11/2026
 permalink: /teaching/26-pucp-ml-tutorials/l5-llms/
-notebook_title: Prompting, RAG y fine-tuning ligero
-notebook_description: Práctica de sesión 5. Prompting, RAG en memoria y contraste con fine-tuning ligero.
+notebook_title: Ajuste ligero, servicios y destilación
+notebook_description: Práctica de sesión 5. Ajuste ligero del modelo de la sesión 4, prompting y recuperación en el proxy de Cambridge, y destilación con ese proxy como profesor.
 ---
 
 <!-- SLIDES: -->
