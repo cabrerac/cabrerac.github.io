@@ -14,9 +14,9 @@ institution: University of Cambridge
 layout: lecture
 notebook_language: es
 visible: false
-lecture_code: l5-large-language-models
+lecture_code: l5-llms
 lecture_date: 30/11/2026
-permalink: /teaching/26-pucp-ml-tutorials/l5-large-language-models/
+permalink: /teaching/26-pucp-ml-tutorials/l5-llms/
 notebook_title: Prompting, RAG y fine-tuning ligero
 notebook_description: Práctica de sesión 5. Prompting, RAG en memoria y contraste con fine-tuning ligero.
 ---
@@ -27,50 +27,66 @@ notebook_description: Práctica de sesión 5. Prompting, RAG en memoria y contra
 
 <!-- end SLIDES: -->
 
-{% include _snippets/26-pucp-ml-tutorials/l5-large-language-models/last-time.md %}
+{% include _snippets/26-pucp-ml-tutorials/l5-llms/last-time.md %}
 
 <!-- SLIDES: -->
 
-# Prompting as Specification
+# Large Language Models
 
 <!-- end SLIDES: -->
 
-{% include _snippets/26-pucp-ml-tutorials/l5-large-language-models/prompting.md %}
+{% include _snippets/llm-definition.md %}
 
 <!-- SLIDES: -->
 
-# Minimal RAG
+<!-- SLIDES: -->
+
+# Fine-Tuning
 
 <!-- end SLIDES: -->
 
-{% include _snippets/26-pucp-ml-tutorials/l5-large-language-models/rag.md %}
+{% include _snippets/llm-fine-tuning.md %}
+
+# LLM Clients and APIs
+
+<!-- end SLIDES: -->
+
+{% include _snippets/llm-clients.md %}
 
 <!-- SLIDES: -->
 
-# Light Fine-Tuning
+# Prompting
 
 <!-- end SLIDES: -->
 
-{% include _snippets/26-pucp-ml-tutorials/l5-large-language-models/fine-tuning.md %}
+{% include _snippets/llm-prompting.md %}
 
 <!-- SLIDES: -->
 
-# Contrast Table
+# Retrieval
 
 <!-- end SLIDES: -->
 
-{% include _snippets/26-pucp-ml-tutorials/l5-large-language-models/contrast.md %}
+{% include _snippets/llm-rag.md %}
 
 <!-- SLIDES: -->
 
-# Risks and Mitigations
+# Distillation
 
 <!-- end SLIDES: -->
 
-{% include _snippets/26-pucp-ml-tutorials/l5-large-language-models/risks.md %}
+{% include _snippets/llm-distillation.md %}
 
-{% include _snippets/26-pucp-ml-tutorials/l5-large-language-models/conclusions.md %}
+<!-- SLIDES: -->
 
-{% include _snippets/26-pucp-ml-tutorials/l5-large-language-models/resources.md %}
+# Code Generation
 
-{% include _snippets/26-pucp-ml-tutorials/l5-large-language-models/practical.md %}
+<!-- end SLIDES: -->
+
+{% include _snippets/llm-code-generation.md %}
+
+{% include _snippets/26-pucp-ml-tutorials/l5-llms/conclusions.md %}
+
+{% include _snippets/26-pucp-ml-tutorials/l5-llms/resources.md %}
+
+{% include _snippets/26-pucp-ml-tutorials/l5-llms/practical.md %}
