@@ -74,7 +74,7 @@ print("OK")
 
 ### Los ejemplos
 
-Cada par es una pregunta y la respuesta que el ajuste debe copiar. Son ocho frases, a propósito pocas. Sirven para ver el mecanismo, no para reentrenar el model en el dominio de ingeniería civil.
+Cada par es una pregunta y la respuesta que el ajuste debe copiar. Son seis frases, a propósito pocas. Sirven para ver el mecanismo, no para reentrenar el modelo en el dominio de ingeniería civil.
 
 La pregunta nueva no está en la lista. La haremos antes del ajuste y después, con los pesos originales congelados en ambos casos.
 
@@ -86,8 +86,6 @@ pares_ajuste = [
     {"pregunta": "Se puede instalar un acelerómetro y no calibrarlo?", "respuesta": "NO. Los sensores acelerométricos requieren calibración periódica."},
     {"pregunta": "Un modelo predictivo aprueba solo un reforzamiento estructural?", "respuesta": "NO. Un modelo predictivo no aprueba por sí solo un reforzamiento estructural."},
     {"pregunta": "El resultado de un modelo reemplaza el cálculo estructural?", "respuesta": "NO. Un modelo predictivo no aprueba por sí solo un reforzamiento estructural."},
-    {"pregunta": "La calibración periódica aplica a sensores acelerométricos?", "respuesta": "SI. Los sensores acelerométricos requieren calibración periódica."},
-    {"pregunta": "Un ensayo normado sigue haciendo falta si ya hubo inspección visual?", "respuesta": "NO. La inspección visual no sustituye ensayos normados."},
 ]
 pregunta_nueva = "Si la inspección visual es favorable, se omite el ensayo normado?"  # no está en los pares
 print("ejemplos:", len(pares_ajuste))
@@ -124,7 +122,7 @@ def responder(modelo, tokenizador, pregunta):
     return tokenizador.decode(nuevo, skip_special_tokens=True).strip()  # texto de la respuesta
 ```
 
-La pregunta nueva no está entre los ocho ejemplos. Esta lectura es el punto de partida. Después del ajuste repetimos la misma pregunta.
+La pregunta nueva no está entre los seis ejemplos. Esta lectura es el punto de partida. Después del ajuste repetimos la misma pregunta.
 
 ```python
 antes = responder(modelo, tokenizador, pregunta_nueva)
@@ -135,7 +133,7 @@ print("antes del ajuste:", antes)
 
 LoRA significa Low-Rank Adaptation, adaptación de rango bajo.
 
-Una capa del decodificador multiplica el texto por una matriz grande. Esa matriz queda congelada. LoRA le suma dos matrices angostas. El rango es el grosor de esas matrices. Aquí es 8, así que tienen pocas columnas. Solo ellas reciben gradiente. Casi todos los pesos siguen siendo los de la sesión 4, y por eso el ajuste cabe en este cuaderno.
+Una capa del decodificador multiplica el texto por una matriz grande. Esa matriz queda congelada. LoRA le suma dos matrices angostas. El rango es el grosor de esas matrices. Aquí es 8, así que tienen pocas columnas. Ese 8 no cuenta los ejemplos. Los ejemplos son seis. Solo ellas reciben gradiente. Casi todos los pesos siguen siendo los de la sesión 4, y por eso el ajuste cabe en este cuaderno.
 
 ### Agregar las matrices
 
@@ -217,7 +215,7 @@ def contar_pesos(modelo):
 
 ### El paso de entrenamiento
 
-`ajustar` recorre los ocho pares tres veces. En cada par arma el lote con `codificar_par`, calcula la pérdida, el gradiente y un paso pequeño. El optimizador solo ve las matrices de LoRA. Al final de cada pasada imprime la pérdida media. Tiene que bajar. Después deja el modelo otra vez en modo de lectura, para poder generar.
+`ajustar` recorre los seis pares tres veces. En cada par arma el lote con `codificar_par`, calcula la pérdida, el gradiente y un paso pequeño. El optimizador solo ve las matrices de LoRA. Al final de cada pasada imprime la pérdida media. Tiene que bajar. Después deja el modelo otra vez en modo de lectura, para poder generar.
 
 ```python
 def ajustar(modelo, tokenizador, pares, epocas):
