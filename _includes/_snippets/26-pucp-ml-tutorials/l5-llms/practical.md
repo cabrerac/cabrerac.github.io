@@ -133,7 +133,7 @@ print("antes del ajuste:", antes)
 
 LoRA significa Low-Rank Adaptation, adaptación de rango bajo.
 
-Una capa del decodificador multiplica el texto por una matriz grande. Esa matriz queda congelada. LoRA le suma dos matrices angostas. El rango es el grosor de esas matrices. Aquí es 8, así que tienen pocas columnas. Ese 8 no cuenta los ejemplos. Los ejemplos son seis. Solo ellas reciben gradiente. Casi todos los pesos siguen siendo los de la sesión 4, y por eso el ajuste cabe en este cuaderno.
+Una capa del decodificador multiplica el texto por una matriz grande. Esa matriz queda congelada. LoRA le suma dos matrices angostas. El rango es el grosor de esas matrices. Aquí es 8, así que tienen pocas columnas. Solo ellas reciben gradiente. Casi todos los pesos siguen siendo los de la sesión 4, y por eso el ajuste cabe en este cuaderno.
 
 ### Agregar las matrices
 
@@ -151,7 +151,7 @@ def agregar_lora(modelo):
     """
     configuracion = LoraConfig(
         r=8,  # grosor de cada matriz delgada
-        lora_alpha=16,  # escala del aporte de esas matrices
+        lora_alpha=16,  # escala del aporte de esas matrices e.g., q_proj(x) + (lora_alpha / r) * B(A(x))
         lora_dropout=0.0,  # con tan pocos ejemplos no apagamos unidades
         bias="none",  # los sesgos siguen congelados
         task_type="CAUSAL_LM",  # seguimos prediciendo el token siguiente
@@ -241,8 +241,8 @@ def ajustar(modelo, tokenizador, pares, epocas):
     for epoca in range(epocas):
         total = 0.0  # suma de la pérdida en esta pasada
         for par in pares:
-            lote = codificar_par(par["pregunta"], par["respuesta"], tokenizador)
-            lote = {clave: valor.to(dispositivo) for clave, valor in lote.items()}
+            lote = codificar_par(par["pregunta"], par["respuesta"], tokenizador)  # tokens del par, con la pérdida solo en la respuesta
+            lote = {clave: valor.to(dispositivo) for clave, valor in lote.items()}  # esos tensores van al mismo lugar que los pesos
             optimizador.zero_grad()  # limpia el gradiente del par anterior
             perdida = modelo(**lote).loss  # error de los tokens de la respuesta
             perdida.backward()  # gradiente solo en las matrices LoRA
@@ -559,17 +559,19 @@ for pregunta in preguntas_profesor:
 
 ### El estudiante imita
 
-Otra vez LoRA, sobre los pesos originales. Las etiquetas ahora son frases del profesor. La pregunta de prueba no está entre esas cuatro, y `responder` no llama al proxy.
+La pregunta de prueba no está entre las cuatro del profesor. Primero se la hacemos al modelo original, el de la sesión 4, sin matrices nuevas. Después LoRA imita las frases del profesor y repetimos la misma pregunta. Las dos respuestas se imprimen para compararlas. `responder` no llama al proxy.
 
 ```python
 pregunta_prueba = "Un software de predicción autoriza el reforzamiento?"  # el profesor no la ve
+antes_destilacion = responder(modelo, tokenizador, pregunta_prueba)  # pesos originales, sin LoRA
+print("antes de la destilación:", antes_destilacion)
 modelo_estudiante = agregar_lora(modelo)  # matrices nuevas, pesos originales congelados
 entrenables_estudiante, totales_estudiante = contar_pesos(modelo_estudiante)
 print("pesos entrenables:", entrenables_estudiante)
 perdidas_destilacion = ajustar(modelo_estudiante, tokenizador, etiquetas, EPOCAS)
 llamo_al_profesor_en_la_prueba = False  # la prueba usa responder, que no tiene cliente
 respuesta_estudiante = responder(modelo_estudiante, tokenizador, pregunta_prueba)
-print("estudiante, sin el profesor:", respuesta_estudiante)
+print("después de la destilación:", respuesta_estudiante)
 ```
 
 **Comprobar:**
