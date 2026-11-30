@@ -1,6 +1,6 @@
 <!-- NOTEBOOK: -->
 
-Este cuaderno sigue el orden de la sesión. Primero ajustamos el decodificador de la sesión 4 con unos pocos ejemplos de ingeniería civil. Después usamos un modelo grande como servicio, a través del proxy de Cambridge, con un prompt y con notas recuperadas. Al final ese modelo hace de profesor y el modelo pequeño imita sus respuestas.
+Este cuaderno sigue el orden de la sesión. Primero ajustamos el decodificador de la sesión 4 con unos pocos ejemplos del dominio de ingeniería civil. Después usamos un modelo grande como servicio, a través del proxy de Cambridge, con un prompt y con notas recuperadas. Al final ese modelo hace de profesor y el modelo pequeño imita sus respuestas.
 
 Ejecute las celdas de arriba hacia abajo. En cada **Comprobar**, confirme el mensaje `OK` antes de seguir.
 
@@ -12,9 +12,10 @@ La clave del proxy se lee de un secreto de Colab y no se escribe en el archivo. 
 
 ## Instalación
 
-Colab ya trae `torch` y `transformers`. Esta celda pide una versión reciente de `transformers`, y agrega `peft` para las matrices del ajuste ligero y `openai` para hablar con el proxy.
+Colab ya trae `torch` y `transformers`. También trae `torchao` 0.10, y `peft` rechaza esa versión al armar LoRA aunque este cuaderno no la use. La celda la quita. Después pide una versión reciente de `transformers`, y agrega `peft` para las matrices del ajuste ligero y `openai` para hablar con el proxy.
 
 ```python
+%pip uninstall -y torchao
 %pip install -q "transformers>=4.56" peft openai
 ```
 
@@ -73,7 +74,7 @@ print("OK")
 
 ### Los ejemplos
 
-Cada par es una pregunta y la respuesta que el ajuste debe copiar. Son ocho frases, a propósito pocas. Sirven para ver el mecanismo, no para cubrir la ingeniería civil.
+Cada par es una pregunta y la respuesta que el ajuste debe copiar. Son ocho frases, a propósito pocas. Sirven para ver el mecanismo, no para reentrenar el model en el dominio de ingeniería civil.
 
 La pregunta nueva no está en la lista. La haremos antes del ajuste y después, con los pesos originales congelados en ambos casos.
 
@@ -132,7 +133,7 @@ print("antes del ajuste:", antes)
 
 ### LoRA
 
-LoRA significa Low-Rank Adaptation, adaptación de rango bajo. Es el ajuste ligero de esta parte.
+LoRA significa Low-Rank Adaptation, adaptación de rango bajo.
 
 Una capa del decodificador multiplica el texto por una matriz grande. Esa matriz queda congelada. LoRA le suma dos matrices angostas. El rango es el grosor de esas matrices. Aquí es 8, así que tienen pocas columnas. Solo ellas reciben gradiente. Casi todos los pesos siguen siendo los de la sesión 4, y por eso el ajuste cabe en este cuaderno.
 
@@ -268,6 +269,7 @@ print("pesos entrenables:", entrenables)
 print("pesos totales:", totales)
 perdidas_ajuste = ajustar(modelo_lora, tokenizador, pares_ajuste, EPOCAS)
 despues = responder(modelo_lora, tokenizador, pregunta_nueva)
+print("antes del ajuste:", antes)
 print("después del ajuste:", despues)
 ```
 
