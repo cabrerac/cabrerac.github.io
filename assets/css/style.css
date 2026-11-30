@@ -127,15 +127,16 @@ nav a.active {
 }
 
 main {
-  max-width: 46rem;
-  margin: 0 auto;
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  margin: 0;
   font-size: var(--font-size-base);
-  padding: 1.75rem 1.25rem 2rem;
+  padding: 1.75rem max(1.25rem, calc((100% - 72rem) / 2)) 2rem;
   background-color: #fff;
   flex: 1 1 auto;
   min-height: 0;
   overflow-y: auto;
-  width: 100%;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
   -ms-overflow-style: none;
