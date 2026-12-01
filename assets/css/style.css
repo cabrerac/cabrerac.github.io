@@ -132,7 +132,7 @@ main {
   min-width: 0;
   margin: 0;
   font-size: var(--font-size-base);
-  padding: 1.75rem max(1.25rem, calc((100% - 72rem) / 2)) 2rem;
+  padding: 1.75rem max(1.25rem, calc((100% - 46rem) / 2)) 2rem;
   background-color: #fff;
   flex: 1 1 auto;
   min-height: 0;
