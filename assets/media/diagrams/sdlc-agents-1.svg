@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Software life cycle, step 1: a person works in each phase. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 790 510" width="790" height="510">
+<defs><style type="text/css"><![CDATA[
+ text { font-family:Segoe UI, Helvetica, Arial, sans-serif; fill:#224466; }
+ .t { font-size:26px; font-weight:600; text-anchor:middle; }
+ .s { font-size:22px; text-anchor:middle; }
+ .x { font-size:18px; text-anchor:middle; }
+ .b { font-size:30px; font-weight:700; text-anchor:middle; }
+ .l { text-anchor:start; }
+]]></style>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#224466"/></marker>
+<marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffa500"/></marker>
+<marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6c8aa3"/></marker>
+</defs>
+<rect x="25.0" y="220.0" width="130" height="70" rx="8" fill="#d9e8f5" stroke="#224466" stroke-width="2"/>
+<text x="90.0" y="261.3" class="x">requirements</text>
+<rect x="177.5" y="220.0" width="130" height="70" rx="8" fill="#d9e8f5" stroke="#224466" stroke-width="2"/>
+<text x="242.5" y="261.3" class="x">design</text>
+<rect x="330.0" y="220.0" width="130" height="70" rx="8" fill="#d9e8f5" stroke="#224466" stroke-width="2"/>
+<text x="395.0" y="261.3" class="x">code</text>
+<rect x="482.5" y="220.0" width="130" height="70" rx="8" fill="#d9e8f5" stroke="#224466" stroke-width="2"/>
+<text x="547.5" y="261.3" class="x">test</text>
+<rect x="635.0" y="220.0" width="130" height="70" rx="8" fill="#d9e8f5" stroke="#224466" stroke-width="2"/>
+<text x="700.0" y="261.3" class="x">maintain</text>
+<line x1="155.0" y1="255.0" x2="175.5" y2="255.0" stroke="#224466" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="307.5" y1="255.0" x2="328.0" y2="255.0" stroke="#224466" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="460.0" y1="255.0" x2="480.5" y2="255.0" stroke="#224466" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="612.5" y1="255.0" x2="633.0" y2="255.0" stroke="#224466" stroke-width="2" marker-end="url(#ar)"/>
+<circle cx="90.0" cy="138.0" r="11" fill="#ffffff" stroke="#224466" stroke-width="2"/>
+<path d="M70.0,174.0 Q70.0,152.0 90.0,152.0 Q110.0,152.0 110.0,174.0 Z" fill="#ffffff" stroke="#224466" stroke-width="2"/>
+<circle cx="242.5" cy="138.0" r="11" fill="#ffffff" stroke="#224466" stroke-width="2"/>
+<path d="M222.5,174.0 Q222.5,152.0 242.5,152.0 Q262.5,152.0 262.5,174.0 Z" fill="#ffffff" stroke="#224466" stroke-width="2"/>
+<circle cx="395.0" cy="138.0" r="11" fill="#ffffff" stroke="#224466" stroke-width="2"/>
+<path d="M375.0,174.0 Q375.0,152.0 395.0,152.0 Q415.0,152.0 415.0,174.0 Z" fill="#ffffff" stroke="#224466" stroke-width="2"/>
+<circle cx="547.5" cy="138.0" r="11" fill="#ffffff" stroke="#224466" stroke-width="2"/>
+<path d="M527.5,174.0 Q527.5,152.0 547.5,152.0 Q567.5,152.0 567.5,174.0 Z" fill="#ffffff" stroke="#224466" stroke-width="2"/>
+<circle cx="700.0" cy="138.0" r="11" fill="#ffffff" stroke="#224466" stroke-width="2"/>
+<path d="M680.0,174.0 Q680.0,152.0 700.0,152.0 Q720.0,152.0 720.0,174.0 Z" fill="#ffffff" stroke="#224466" stroke-width="2"/>
+</svg>

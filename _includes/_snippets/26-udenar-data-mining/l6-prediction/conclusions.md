@@ -66,10 +66,10 @@
             <div class="column vertical-middle text-left" style="width: 50%">
                 <h3><a href="https://cabrerac.github.io/teaching/26-udenar-data-mining/l7-research/" target="_blank">Lecture 7</a></h3>
                 <ul>
-                    <li>Large language models</li>
-                    <li>Models that can change the data mining process</li>
-                    <li>What they can do on the tasks of Lectures 2 to 6</li>
-                    <li>Their risks</li>
+                    <li>Large language models and agents</li>
+                    <li>Multi-agent systems and their impact</li>
+                    <li>Augmentation, and agents in CRISP-DM</li>
+                    <li>A live demo with a team of agents</li>
                 </ul>
             </div>
         </div>

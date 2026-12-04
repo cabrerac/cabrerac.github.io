@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Multi-agent roles, step 2: the lead sends one task to each specialist agent. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 790 510" width="790" height="510">
+<defs><style type="text/css"><![CDATA[
+ text { font-family:Segoe UI, Helvetica, Arial, sans-serif; fill:#224466; }
+ .t { font-size:26px; font-weight:600; text-anchor:middle; }
+ .s { font-size:22px; text-anchor:middle; }
+ .x { font-size:18px; text-anchor:middle; }
+ .b { font-size:30px; font-weight:700; text-anchor:middle; }
+ .l { text-anchor:start; }
+]]></style>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#224466"/></marker>
+<marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffa500"/></marker>
+<marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6c8aa3"/></marker>
+</defs>
+<rect x="295.0" y="50.0" width="200" height="90" rx="8" fill="#fff4e0" stroke="#ffa500" stroke-width="2"/>
+<text x="395.0" y="105.5" class="b">lead</text>
+<rect x="40.0" y="330.0" width="190" height="90" rx="8" fill="#d9e8f5" stroke="#224466" stroke-width="2"/>
+<text x="135.0" y="384.1" class="t">data</text>
+<rect x="300.0" y="330.0" width="190" height="90" rx="8" fill="#d9e8f5" stroke="#224466" stroke-width="2"/>
+<text x="395.0" y="384.1" class="t">model</text>
+<rect x="560.0" y="330.0" width="190" height="90" rx="8" fill="#d9e8f5" stroke="#224466" stroke-width="2"/>
+<text x="655.0" y="384.1" class="t">eval</text>
+<line x1="323.5" y1="146.2" x2="141.5" y2="336.2" stroke="#224466" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="404.0" y1="140.0" x2="404.0" y2="330.0" stroke="#224466" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="479.5" y1="133.8" x2="661.5" y2="323.8" stroke="#224466" stroke-width="2" marker-end="url(#ar)"/>
+</svg>

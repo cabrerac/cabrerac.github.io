@@ -9,7 +9,7 @@
             </div>
             <div class="column vertical-middle text-left" style="width: 50%">
                 <img class="external-svg" src="{{ site.url }}/assets/media/images/prompt-variability.png" alt="Prompt Variability" style="height: 500px">
-                <div class="footnote"><a href="https://arxiv.org/abs/2506.10204">Prompt Variability Effects on LLM Code Generation (Paleyes et al., 2025)</a></div>
+                <div class="footnote"><a href="https://arxiv.org/abs/2506.10204">Code Roulette: How Prompt Variability Affects LLM Code Generation (Paleyes et al., 2025)</a></div>
             </div>
         </div>
     </div>
@@ -26,7 +26,7 @@
             </div>
             <div class="column vertical-middle text-left" style="width: 50%">
                 <img class="external-svg" src="{{ site.url }}/assets/media/images/prompt-variability.png" alt="Prompt Variability" style="height: 500px">
-                <div class="footnote"><a href="https://arxiv.org/abs/2506.10204">Prompt Variability Effects on LLM Code Generation (Paleyes et al., 2025)</a></div>
+                <div class="footnote"><a href="https://arxiv.org/abs/2506.10204">Code Roulette: How Prompt Variability Affects LLM Code Generation (Paleyes et al., 2025)</a></div>
             </div>
         </div>
     </div>
@@ -59,7 +59,7 @@ Constraints:
 </div>
             <div class="column vertical-middle text-left" style="width: 50%">
                 <img class="external-svg" src="{{ site.url }}/assets/media/images/prompt-variability.png" alt="Prompt Variability" style="height: 500px">
-                <div class="footnote"><a href="https://arxiv.org/abs/2506.10204">Prompt Variability Effects on LLM Code Generation (Paleyes et al., 2025)</a></div>
+                <div class="footnote"><a href="https://arxiv.org/abs/2506.10204">Code Roulette: How Prompt Variability Affects LLM Code Generation (Paleyes et al., 2025)</a></div>
             </div>
         </div>
     </div>

@@ -12,8 +12,8 @@
 - [Devlin, J., et al. (2018). BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding](https://arxiv.org/abs/1810.04805)
 - [Radford, A., et al. (2019). Language models are unsupervised multitask learners. OpenAI blog](https://d4mucfpksywv.cloudfront.net/better-language-models/language_models_are_unsupervised_multitask_learners.pdf)
 - [OpenAI. (2023). GPT-4 Technical Report](https://arxiv.org/abs/2303.08774)
-- [Paleyes. (2025). LLM Performance for Code Generation on Noisy Tasks](https://arxiv.org/abs/2505.23598)
-- [Sendyka. (2025). Prompt Variability Effects On LLM Code Generation](https://arxiv.org/abs/2506.10204)
+- [Sendyka, R., et al. (2025). LLM Performance for Code Generation on Noisy Tasks](https://arxiv.org/abs/2505.23598)
+- [Paleyes, A., et al. (2025). Code Roulette: How Prompt Variability Affects LLM Code Generation](https://arxiv.org/abs/2506.10204)
 <br>
 
 #### Web

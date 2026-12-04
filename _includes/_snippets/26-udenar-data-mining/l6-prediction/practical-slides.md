@@ -13,7 +13,7 @@
                     <li><b>Part 2, Data understanding:</b> the label from the OpenAlex topics, and the abstracts</li>
                     <li><b>Part 3, Data preparation:</b> the held-out set and TF-IDF from the training rows</li>
                     <li><b>Part 4, Modeling:</b> the majority class, logistic regression and one hidden layer</li>
-                    <li><b>Part 5, Evaluation:</b> both against the majority class and a keyword rule, over five splits, and a label leak</li>
+                    <li><b>Part 5, Evaluation:</b> the accuracy of both against the majority class and a keyword rule</li>
                     <li><b>Part 6, Deployment:</b> a paper is listed only if both methods say read, in prediccion_l6.csv and lectura_l6.csv</li>
                 </ul>
             </div>
