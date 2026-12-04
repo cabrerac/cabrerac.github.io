@@ -365,3 +365,13 @@ publications:
   url: https://sired.udenar.edu.co/7680/
   source: manual
   show: true
+- id: jahi2026mind
+  title: 'Mind the Skills Gap: Reimagining the Software Architect’s Role in the LLM Era'
+  authors: Jasmin Jahić, Karthik Vaidhyanathan, Alessio Bucaioni, Davide Taibi, Ralf Reussner, Senka Krivić, Christian Cabrera, Tushar Sharma, Henry Muccini
+  journal: IEEE Access
+  year: 2026
+  type: journal
+  topic: other
+  doi: 10.1109/access.2026.3754939
+  source: orcid
+  show: false
