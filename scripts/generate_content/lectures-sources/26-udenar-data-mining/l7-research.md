@@ -1,7 +1,7 @@
 ---
 course_code: 26-udenar-data-mining
 title: Data-Mining and Multi-Agent Systems
-description: Lecture 7 is about agents and teams of agents. The question is what changes in data mining when a model can act, and not only predict. We go from the transformers of Lecture 6 to large language models, then to agents and multi-agent systems. We look at their impact on science, work, and software engineering, and at augmented processes, with software engineering as the worked case. We then map agents onto CRISP-DM. A live demo runs the Lecture 6 task with four agents, one lead and three specialists. We end with their limits and our role.
+description: Lecture 7 introduces the Muli-Agent Systems concept and addresses the question of what changes in data mining when a model can act, and not only predict. We go from the transformers of Lecture 6 to large language models, then to agents and multi-agent systems. We look at their impact on science, work, and software engineering, and at augmented processes, with software engineering as the worked case. We then map agents onto CRISP-DM. A live demo runs the Lecture 6 task with four agents, one lead and three specialists. We end with their limits and our role.
 session: 7
 start_time: 09:40 am
 end_time: 11:40 am
