@@ -22,7 +22,7 @@ session: 7
 skip_notebook: true
 start_time: 09:40 am
 title: Data-Mining and Multi-Agent Systems
-visible: false
+visible: true
 ---
 
 <link rel="stylesheet" href="/assets/css/slides.css">
@@ -36,17 +36,14 @@ visible: false
 
 - [Course data: nutricion-papers.csv](https://cabrerac.github.io/assets/data/26-udenar-data-mining/nutricion-papers.csv)
 - [OpenAlex](https://openalex.org/)
-- [VibeSafe](https://github.com/lawrennd/vibesafe)
 - [METR, measuring AI ability to complete long tasks](https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/)
 
 ### References
 
-- Becker, J., et al. (2025). [Measuring the impact of early-2025 AI on experienced open-source developer productivity](https://arxiv.org/abs/2507.09089). arXiv:2507.09089.
 - Boiko, D. A., et al. (2023). [Autonomous chemical research with large language models](https://doi.org/10.1038/s41586-023-06792-0). *Nature*, 624, 570-578.
 - Brown, T. B., et al. (2020). [Language models are few-shot learners](https://arxiv.org/abs/2005.14165). *Advances in Neural Information Processing Systems*, 33.
 - Cabrera, C., et al. (2025). [The systems engineering approach in times of large language models](https://doi.org/10.24251/HICSS.2025.666). *Proceedings of the 58th Hawaii International Conference on System Sciences*.
 - Cabrera, C., et al. (2025). [Machine learning systems: A survey from a data-oriented perspective](https://doi.org/10.1145/3769292). *ACM Computing Surveys*, 58(5), 1-38.
-- Dell'Acqua, F., et al. (2023). [Navigating the jagged technological frontier: Field experimental evidence of the effects of AI on knowledge worker productivity and quality](https://doi.org/10.2139/ssrn.4573321). Harvard Business School Working Paper 24-013.
 - Eloundou, T., et al. (2024). [GPTs are GPTs: Labor market impact potential of LLMs](https://doi.org/10.1126/science.adj0998). *Science*, 384(6702), 1306-1308.
 - Guo, T., et al. (2024). [Large language model based multi-agents: A survey of progress and challenges](https://arxiv.org/abs/2402.01680). *Proceedings of IJCAI 2024*.
 - Hollmann, N., et al. (2023). [Large language models for automated data science: Introducing CAAFE for context-aware automated feature engineering](https://arxiv.org/abs/2305.03403). *Advances in Neural Information Processing Systems*, 36.
@@ -60,10 +57,8 @@ visible: false
 - Lu, C., et al. (2024). [The AI Scientist: Towards fully automated open-ended scientific discovery](https://arxiv.org/abs/2408.06292). arXiv:2408.06292.
 - Noy, S., & Zhang, W. (2023). [Experimental evidence on the productivity effects of generative artificial intelligence](https://doi.org/10.1126/science.adh2586). *Science*, 381(6654), 187-192.
 - Paleyes, A., et al. (2025). [Code Roulette: How Prompt Variability Affects LLM Code Generation](https://arxiv.org/abs/2506.10204). arXiv:2506.10204.
-- Peng, S., et al. (2023). [The impact of AI on developer productivity: Evidence from GitHub Copilot](https://arxiv.org/abs/2302.06590). arXiv:2302.06590.
 - Priem, J., et al. (2022). [OpenAlex: A fully-open index of scholarly works, authors, venues, institutions, and concepts](https://arxiv.org/abs/2205.01833). arXiv:2205.01833.
 - Qian, C., et al. (2024). [ChatDev: Communicative agents for software development](https://arxiv.org/abs/2307.07924). *Proceedings of ACL 2024*.
-- Sendyka, R., et al. (2025). [LLM performance for code generation on noisy tasks](https://arxiv.org/abs/2505.23598). arXiv:2505.23598.
 - Tu, X., et al. (2023). [What should data science education do with large language models?](https://arxiv.org/abs/2307.02792) arXiv:2307.02792.
 - Wang, L., et al. (2024). [A survey on large language model based autonomous agents](https://doi.org/10.1007/s11704-024-40231-1). *Frontiers of Computer Science*, 18(6), 186345.
 - Wirth, R., & Hipp, J. (2000). [CRISP-DM: Towards a standard process model for data mining](https://www.cs.unibo.it/~montesi/CBD/Beatriz/10.1.1.198.5133.pdf). *Proceedings of the 4th International Conference on the Practical Applications of Knowledge Discovery and Data Mining*, 29-39.

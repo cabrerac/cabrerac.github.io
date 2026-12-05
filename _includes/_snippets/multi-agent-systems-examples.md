@@ -29,13 +29,12 @@
             <div class="column vertical-middle text-left" style="width: 50%">
                 <p>Frameworks make these teams easy to build.</p>
                 <ul>
-                    <li><b>MetaGPT:</b> the standard operating procedures of a team are written into the prompts, and each role hands a document to the next</li>
-                    <li><b>AutoGen:</b> agents talk to each other to solve a task, and a person can join the conversation</li>
+                    <li><b>MetaGPT:</b> the standard operating procedures of a team are written into the prompts, and each role hands a document to the next (<a href="https://arxiv.org/abs/2308.00352" target="_blank" rel="noopener noreferrer">Hong et al., 2024</a>)</li>
+                    <li><b>AutoGen:</b> agents talk to each other to solve a task, and a person can join the conversation (<a href="https://arxiv.org/abs/2308.08155" target="_blank" rel="noopener noreferrer">Wu et al., 2024</a>)</li>
                 </ul>
             </div>
             <div class="column vertical-middle text-center" style="width: 50%">
                 <img class="external-svg" src="{{ site.url }}/assets/media/diagrams/mas-roles-3.svg" alt="A lead and three specialists" style="max-height: 380px; max-width: 100%; width: auto; height: auto;">
-                <div class="footnote"><a href="https://arxiv.org/abs/2308.00352" target="_blank">MetaGPT: Meta Programming for a Multi-Agent Collaborative Framework - (Hong et al., 2024)</a><br><a href="https://arxiv.org/abs/2308.08155" target="_blank">AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation - (Wu et al., 2024)</a></div>
             </div>
         </div>
     </div>

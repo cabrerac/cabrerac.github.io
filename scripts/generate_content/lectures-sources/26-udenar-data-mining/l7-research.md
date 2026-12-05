@@ -15,7 +15,7 @@ layout: lecture
 lecture_code: l7-research
 lecture_date: 05/12/2026
 permalink: /teaching/26-udenar-data-mining/l7-research/
-visible: false
+visible: true
 skip_notebook: true
 ---
 
@@ -27,6 +27,9 @@ skip_notebook: true
 
 {% include _snippets/26-udenar-data-mining/l7-research/last-time.md %}
 
+{% include _snippets/26-pucp-ml-tutorials/l5-llms/last-time.md %}
+
+
 <!-- SLIDES: -->
 
 # LLMs
@@ -34,6 +37,12 @@ skip_notebook: true
 <!-- end SLIDES: -->
 
 {% include _snippets/llm-bridge.md %}
+
+{% include _snippets/llm-rag-definition.md %}
+
+{% include _snippets/llm-fine-tuning-definition.md %}
+
+{% include _snippets/llm-distillation-definition.md %}
 
 <!-- SLIDES: -->
 
@@ -110,7 +119,5 @@ skip_notebook: true
 <!-- end SLIDES: -->
 
 {% include _snippets/26-udenar-data-mining/l7-research/conclusions.md %}
-
-{% include _snippets/26-udenar-data-mining/l7-research/practical-slides.md %}
 
 {% include _snippets/26-udenar-data-mining/l7-research/resources.md %}
