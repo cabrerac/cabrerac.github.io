@@ -35,7 +35,11 @@ notebook_description: Práctica de sesión 6. Cuatro agentes con un modelo del p
 
 <!-- end SLIDES: -->
 
-{% include _snippets/agentic-ai-definition.md %}
+{% include _snippets/agentic-ai-definition-classic.md %}
+
+{% include _snippets/agentic-ai-definition-loop-full.md %}
+
+{% include _snippets/agentic-ai-definition-types.md %}
 
 {% include _snippets/agentic-ai-examples.md %}
 
@@ -45,7 +49,9 @@ notebook_description: Práctica de sesión 6. Cuatro agentes con un modelo del p
 
 <!-- end SLIDES: -->
 
-{% include _snippets/multi-agent-systems-definition.md %}
+{% include _snippets/multi-agent-systems-definition-intro.md %}
+
+{% include _snippets/multi-agent-systems-definition-roles-3.md %}
 
 {% include _snippets/multi-agent-systems-examples.md %}
 
@@ -61,7 +67,17 @@ notebook_description: Práctica de sesión 6. Cuatro agentes con un modelo del p
 
 <!-- end SLIDES: -->
 
-{% include _snippets/doagent.md %}
+{% include _snippets/doagent-opening.md %}
+
+{% include _snippets/doagent-related-work-image.md %}
+
+{% include _snippets/doagent-contributions-architecture.md %}
+
+{% include _snippets/doagent-architecture-qr.md %}
+
+{% include _snippets/doagent-principles.md %}
+
+{% include _snippets/doagent-rest.md %}
 
 {% include _snippets/doagent-hidden-profile.md %}
 
