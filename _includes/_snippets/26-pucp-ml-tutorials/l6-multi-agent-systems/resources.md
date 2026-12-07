@@ -2,12 +2,11 @@
 
 ## Resources
 
-#### Tools
+#### Books
 
-- [DOAgent](https://github.com/cabrerac/doagent)
-- [LangGraph](https://github.com/langchain-ai/langgraph)
+- [Wooldridge, M. (2009). An Introduction to MultiAgent Systems (2nd ed.). Wiley](https://www.cs.ox.ac.uk/people/michael.wooldridge/pubs/imas/IMAS2e.html)
 
-#### References
+#### Papers and Reports
 
 - [Wooldridge, M., and Jennings, N. R. (1995). Intelligent Agents: Theory and Practice](https://doi.org/10.1017/S0269888900008122)
 - [Yao, S., et al. (2023). ReAct: Synergizing Reasoning and Acting in Language Models](https://arxiv.org/abs/2210.03629)
@@ -16,6 +15,10 @@
 - [Wu, Q., et al. (2024). AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation](https://arxiv.org/abs/2308.08155)
 - [Hong, S., et al. (2024). MetaGPT: Meta Programming for a Multi-Agent Collaborative Framework](https://arxiv.org/abs/2308.00352)
 - [Hammond, L., et al. (2025). Multi-Agent Risks from Advanced AI](https://arxiv.org/abs/2502.14143)
-- [Wei, T., et al. (2026). A Survey of Agentic Reasoning for Large Language Models](https://arxiv.org/abs/2601.12538)
+
+#### Web
+
+- [DOAgent](https://github.com/cabrerac/doagent)
+- [LangGraph](https://github.com/langchain-ai/langgraph)
 
 <!-- end RENDER: -->
