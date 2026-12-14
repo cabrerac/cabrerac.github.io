@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- MAS deployment, step 3: a person approves the live run and the records of every run feed back into the repository. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 790 510" width="790" height="510">
+<defs><style type="text/css"><![CDATA[
+ text { font-family:Segoe UI, Helvetica, Arial, sans-serif; fill:#224466; }
+ .t { font-size:26px; font-weight:600; text-anchor:middle; }
+ .s { font-size:22px; text-anchor:middle; }
+ .x { font-size:18px; text-anchor:middle; }
+ .b { font-size:30px; font-weight:700; text-anchor:middle; }
+ .l { text-anchor:start; }
+ .e { text-anchor:end; }
+]]></style>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#224466"/></marker>
+<marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffa500"/></marker>
+<marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6c8aa3"/></marker>
+</defs>
+<rect x="30.0" y="152.0" width="150" height="76" rx="8" fill="#d9e8f5" stroke="#224466" stroke-width="2"/>
+<text x="105.0" y="199.1" class="t">repo</text>
+<rect x="225.0" y="152.0" width="150" height="76" rx="8" fill="#d9e8f5" stroke="#224466" stroke-width="2"/>
+<text x="300.0" y="199.1" class="t">CI</text>
+<rect x="420.0" y="152.0" width="150" height="76" rx="8" fill="#d9e8f5" stroke="#224466" stroke-width="2"/>
+<text x="495.0" y="199.1" class="t">test</text>
+<rect x="615.0" y="152.0" width="150" height="76" rx="8" fill="#d9e8f5" stroke="#224466" stroke-width="2"/>
+<text x="690.0" y="199.1" class="t">live</text>
+<line x1="180.0" y1="190.0" x2="223.0" y2="190.0" stroke="#224466" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="375.0" y1="190.0" x2="418.0" y2="190.0" stroke="#224466" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="570.0" y1="190.0" x2="613.0" y2="190.0" stroke="#224466" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="195.0" y="290.0" width="100" height="50" rx="8" fill="#d9e8f5" stroke="#224466" stroke-width="2"/>
+<text x="245.0" y="321.3" class="x">lint</text>
+<rect x="305.0" y="290.0" width="100" height="50" rx="8" fill="#d9e8f5" stroke="#224466" stroke-width="2"/>
+<text x="355.0" y="321.3" class="x">tests</text>
+<line x1="280.0" y1="228.0" x2="250.0" y2="288.0" stroke="#6c8aa3" stroke-width="2" marker-end="url(#ag)"/>
+<line x1="320.0" y1="228.0" x2="350.0" y2="288.0" stroke="#6c8aa3" stroke-width="2" marker-end="url(#ag)"/>
+<rect x="430.0" y="290.0" width="130" height="50" rx="8" fill="#d9e8f5" stroke="#224466" stroke-width="2"/>
+<text x="495.0" y="321.3" class="x">fixtures</text>
+<line x1="495.0" y1="228.0" x2="495.0" y2="288.0" stroke="#6c8aa3" stroke-width="2" marker-end="url(#ag)"/>
+<rect x="40.0" y="290.0" width="130" height="50" rx="8" fill="#d9e8f5" stroke="#224466" stroke-width="2"/>
+<text x="105.0" y="321.3" class="x">prompts</text>
+<line x1="105.0" y1="228.0" x2="105.0" y2="288.0" stroke="#6c8aa3" stroke-width="2" marker-end="url(#ag)"/>
+<rect x="625.0" y="290.0" width="130" height="50" rx="8" fill="#d9e8f5" stroke="#224466" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="690.0" y="321.3" class="x">key</text>
+<line x1="690.0" y1="288.0" x2="690.0" y2="230.0" stroke="#6c8aa3" stroke-width="2" marker-end="url(#ag)"/>
+<circle cx="690.0" cy="58.0" r="11" fill="#fff4e0" stroke="#ffa500" stroke-width="2"/>
+<path d="M670.0,94.0 Q670.0,72.0 690.0,72.0 Q710.0,72.0 710.0,94.0 Z" fill="#fff4e0" stroke="#ffa500" stroke-width="2"/>
+<line x1="690.0" y1="96.0" x2="690.0" y2="150.0" stroke="#ffa500" stroke-width="2" marker-end="url(#ao)"/>
+<path d="M505.0,420.0 L505.0,470.0 A95.0,12 0 0 0 695.0,470.0 L695.0,420.0" fill="#d9e8f5" stroke="#224466" stroke-width="2"/>
+<ellipse cx="600.0" cy="420.0" rx="95.0" ry="12" fill="#d9e8f5" stroke="#224466" stroke-width="2"/>
+<text x="600.0" y="457.0" class="x">records</text>
+<line x1="520.0" y1="340.0" x2="575.0" y2="418.0" stroke="#6c8aa3" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#ag)"/>
+<line x1="675.0" y1="340.0" x2="630.0" y2="418.0" stroke="#6c8aa3" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#ag)"/>
+<path d="M505,447 L105,447 L105,342" fill="none" stroke="#ffa500" stroke-width="2" marker-end="url(#ao)"/>
+</svg>

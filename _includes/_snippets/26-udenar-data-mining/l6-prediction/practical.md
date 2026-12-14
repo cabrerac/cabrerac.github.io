@@ -114,7 +114,6 @@ DATA_DIR = Path("data")  # aquí quedan los datos descargados
 OUTPUTS_DIR = Path("outputs")  # aquí quedan las tablas y las figuras
 DATA_DIR.mkdir(parents=True, exist_ok=True)  # mkdir crea la carpeta de datos si no existe
 OUTPUTS_DIR.mkdir(parents=True, exist_ok=True)  # mkdir crea la carpeta de salidas si no existe
-BASE_URL = "https://cabrerac.github.io/assets/data/26-udenar-data-mining"  # la dirección web de los datos del curso
 
 # Desde L2, sin cambios
 SEED = 7  # semilla de todos los sorteos
@@ -180,35 +179,100 @@ def new_tfidf() -> TfidfVectorizer:
 print(f"Una capa oculta de {HIDDEN_UNITS} unidades con penalización {PENALTY}. Margen {MARGIN}")  # print muestra los parámetros de hoy
 ```
 
-### Paso 3. Descargar los artículos
-En este paso descargamos los artículos y quitamos los títulos repetidos, como en la Lección 5.
+### Paso 3. Construir los artículos
+En este paso construimos los artículos desde OpenAlex y quitamos los títulos repetidos, como en la Lección 5. Los artículos vienen de OpenAlex, una base abierta de publicaciones. No publicamos el archivo, porque los resúmenes conservan los derechos de sus editoriales. Por eso el cuaderno arma la colección al ejecutarse, con la API pública de OpenAlex, y la guarda en `data/nutricion-papers.csv`. Si el archivo ya está, lo usa sin volver a pedirlo. OpenAlex se actualiza, así que los números de este cuaderno pueden variar un poco de los que aparecen en el texto.
 
 ```python
-def download_data(name: str, folder: Path = DATA_DIR) -> Path:
-    """Descarga un archivo de datos del curso, una sola vez.
+import csv  # csv escribe la tabla
+import time  # time espera un poco antes de reintentar
 
-    Si el archivo ya está en la carpeta, lo usa.
-    Si no, lo baja de BASE_URL.
+OPENALEX_URL = "https://api.openalex.org/works"  # la API pública de OpenAlex
+PAPERS_FILE = DATA_DIR / "nutricion-papers.csv"  # aquí queda la colección construida
+COLUMNS = ["title", "year", "cited_by_count", "abstract", "topics", "links",
+           "field", "n_authors", "n_countries", "venue_type", "is_oa", "language", "work_type"]
 
-    Args:
-        name: nombre del archivo.
-        folder: carpeta local, DATA_DIR por defecto.
 
-    Returns:
-        La ruta local del archivo.
+def get_page(page: int, tries: int = 3) -> list:
+    """Pide a OpenAlex una página de 40 artículos, con hasta tres intentos.
+
+    Pide artículos sobre "nutrition policy" que tengan resumen, de los más citados a los menos.
     """
-    dest = folder / name  # la ruta local del archivo
-    if dest.is_file() and dest.stat().st_size > 0:  # is_file y st_size dicen si ya lo tenemos y no está vacío
-        print(f"Ya en caché: {dest}")  # print avisa que usamos la copia local
-        return dest  # devolvemos la ruta sin descargar
-    response = requests.get(f"{BASE_URL}/{name}", timeout=60)  # requests.get descarga el archivo
-    response.raise_for_status()  # raise_for_status detiene la celda si la descarga falló
-    dest.write_bytes(response.content)  # write_bytes guarda el archivo en la carpeta
-    print(f"Descargado: {dest}")  # print avisa que el archivo quedó guardado
-    return dest  # devolvemos la ruta local
+    params = {"search": "nutrition policy", "filter": "has_abstract:true",
+              "sort": "cited_by_count:desc", "per-page": 40, "page": page}
+    for attempt in range(tries):
+        try:
+            response = requests.get(OPENALEX_URL, params=params, timeout=60)  # requests.get pide la página
+            response.raise_for_status()  # raise_for_status avisa si OpenAlex respondió con un error
+            return response.json().get("results") or []
+        except requests.RequestException:
+            if attempt == tries - 1:
+                raise  # tres fallos seguidos: detenemos la celda
+            time.sleep(2 * (attempt + 1))  # esperamos un poco y lo intentamos de nuevo
 
 
-raw = pd.read_csv(download_data("nutricion-papers.csv"), keep_default_na=False)  # read_csv lee los artículos y deja los vacíos como texto vacío
+def abstract_text(inverted: dict) -> str:
+    """Rearma el resumen. OpenAlex guarda cada palabra con sus posiciones, y aquí las ponemos en orden."""
+    pairs = [(pos, word) for word, positions in (inverted or {}).items() for pos in positions]
+    return " ".join(word for _, word in sorted(pairs))
+
+
+def build_papers(path: Path = PAPERS_FILE, n: int = 320) -> Path:
+    """Construye la colección de artículos desde OpenAlex, una sola vez.
+
+    Qué hace: si el archivo ya está en la carpeta, lo usa. Si no, pide n artículos a OpenAlex
+    y escribe una fila por artículo con las 13 columnas del curso.
+    Salida: la ruta local del archivo.
+    """
+    path = Path(path)
+    if path.is_file() and path.stat().st_size > 0:  # usa el archivo si ya está
+        print(f"Ya en caché: {path}")
+        return path
+    works, page = [], 1
+    while len(works) < n:  # pedimos páginas hasta tener n artículos
+        batch = get_page(page)
+        if not batch:
+            break
+        works += batch
+        page += 1
+    works = works[:n]
+    titles = {w["id"]: w.get("display_name") or "" for w in works}  # el título de cada artículo, por su id
+    rows = []
+    for w in works:
+        topics = w.get("topics") or []
+        authors = w.get("authorships") or []
+        countries = {i.get("country_code") for a in authors for i in a.get("institutions") or [] if i.get("country_code")}
+        source = (w.get("primary_location") or {}).get("source") or {}
+        rows.append({
+            "title": titles[w["id"]],
+            "year": w.get("publication_year") or "",
+            "cited_by_count": w.get("cited_by_count") or 0,
+            "abstract": abstract_text(w.get("abstract_inverted_index")),
+            "topics": " | ".join(t["display_name"] for t in topics[:5] if t.get("display_name")),
+            "links": " | ".join(titles[r] for r in w.get("referenced_works") or [] if r in titles and r != w["id"]),  # citas dentro de la colección
+            "field": ((topics[0].get("field") or {}).get("display_name") or "") if topics else "",  # el campo del tema principal
+            "n_authors": len(authors),
+            "n_countries": len(countries),
+            "venue_type": source.get("type") or "",
+            "is_oa": 1 if (w.get("open_access") or {}).get("is_oa") else 0,
+            "language": w.get("language") or "",
+            "work_type": w.get("type") or "",
+        })
+    field_counts = {}
+    for row in rows:
+        field_counts[row["field"]] = field_counts.get(row["field"], 0) + 1
+    for row in rows:  # un campo con menos de 10 artículos pasa a Other
+        if not row["field"] or field_counts[row["field"]] < 10:
+            row["field"] = "Other"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=COLUMNS)
+        writer.writeheader()
+        writer.writerows(rows)
+    print(f"Construido: {path} ({len(rows)} artículos de OpenAlex)")
+    return path
+
+
+raw = pd.read_csv(build_papers(), keep_default_na=False)  # read_csv lee los artículos y deja los vacíos como texto vacío
 papers = raw.drop_duplicates("title").reset_index(drop=True)  # drop_duplicates deja una fila por título
 N = len(papers)  # len cuenta los artículos
 titles = list(papers["title"])  # list guarda los títulos en orden
@@ -328,7 +392,8 @@ Comprobamos que las dos tablas tienen las mismas columnas y que cada fila de ent
 
 ```python
 assert X_train.shape == (len(train), len(feature_names)) and X_test.shape[1] == len(feature_names)  # las dos tablas tienen las mismas columnas
-assert np.allclose(np.sqrt(X_train.multiply(X_train).sum(axis=1)), 1)  # cada fila tiene largo 1
+norms = np.asarray(np.sqrt(X_train.multiply(X_train).sum(axis=1))).ravel()  # el largo de cada fila
+assert np.allclose(norms[norms > 0], 1)  # cada fila con palabras tiene largo 1
 print("TF-IDF: OK")  # print confirma la comprobación
 ```
 

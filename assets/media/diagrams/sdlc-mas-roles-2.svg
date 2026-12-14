@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SDLC roles as agents, step 2: an agent takes each role and passes artefacts to the next. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 790 510" width="790" height="510">
+<defs><style type="text/css"><![CDATA[
+ text { font-family:Segoe UI, Helvetica, Arial, sans-serif; fill:#224466; }
+ .t { font-size:26px; font-weight:600; text-anchor:middle; }
+ .s { font-size:22px; text-anchor:middle; }
+ .x { font-size:18px; text-anchor:middle; }
+ .b { font-size:30px; font-weight:700; text-anchor:middle; }
+ .l { text-anchor:start; }
+ .e { text-anchor:end; }
+]]></style>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#224466"/></marker>
+<marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffa500"/></marker>
+<marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6c8aa3"/></marker>
+</defs>
+<rect x="25.0" y="220.0" width="130" height="70" rx="8" fill="#d9e8f5" stroke="#224466" stroke-width="2"/>
+<text x="90.0" y="261.3" class="x">lead</text>
+<rect x="177.5" y="220.0" width="130" height="70" rx="8" fill="#d9e8f5" stroke="#224466" stroke-width="2"/>
+<text x="242.5" y="261.3" class="x">analyst</text>
+<rect x="330.0" y="220.0" width="130" height="70" rx="8" fill="#d9e8f5" stroke="#224466" stroke-width="2"/>
+<text x="395.0" y="261.3" class="x">developer</text>
+<rect x="482.5" y="220.0" width="130" height="70" rx="8" fill="#d9e8f5" stroke="#224466" stroke-width="2"/>
+<text x="547.5" y="261.3" class="x">tester</text>
+<rect x="635.0" y="220.0" width="130" height="70" rx="8" fill="#d9e8f5" stroke="#224466" stroke-width="2"/>
+<text x="700.0" y="261.3" class="x">reviewer</text>
+<circle cx="90.0" cy="138.0" r="11" fill="#ffffff" stroke="#224466" stroke-width="2"/>
+<path d="M70.0,174.0 Q70.0,152.0 90.0,152.0 Q110.0,152.0 110.0,174.0 Z" fill="#ffffff" stroke="#224466" stroke-width="2"/>
+<circle cx="242.5" cy="138.0" r="11" fill="#ffffff" stroke="#224466" stroke-width="2"/>
+<path d="M222.5,174.0 Q222.5,152.0 242.5,152.0 Q262.5,152.0 262.5,174.0 Z" fill="#ffffff" stroke="#224466" stroke-width="2"/>
+<circle cx="395.0" cy="138.0" r="11" fill="#ffffff" stroke="#224466" stroke-width="2"/>
+<path d="M375.0,174.0 Q375.0,152.0 395.0,152.0 Q415.0,152.0 415.0,174.0 Z" fill="#ffffff" stroke="#224466" stroke-width="2"/>
+<circle cx="547.5" cy="138.0" r="11" fill="#ffffff" stroke="#224466" stroke-width="2"/>
+<path d="M527.5,174.0 Q527.5,152.0 547.5,152.0 Q567.5,152.0 567.5,174.0 Z" fill="#ffffff" stroke="#224466" stroke-width="2"/>
+<circle cx="700.0" cy="138.0" r="11" fill="#ffffff" stroke="#224466" stroke-width="2"/>
+<path d="M680.0,174.0 Q680.0,152.0 700.0,152.0 Q720.0,152.0 720.0,174.0 Z" fill="#ffffff" stroke="#224466" stroke-width="2"/>
+<line x1="90.0" y1="359.0" x2="90.0" y2="351.0" stroke="#ffa500" stroke-width="2"/>
+<circle cx="90.0" cy="349.0" r="3" fill="#ffa500"/>
+<rect x="70.0" y="359.0" width="40" height="34" rx="8" fill="#fff4e0" stroke="#ffa500" stroke-width="2"/>
+<circle cx="82.0" cy="373.0" r="4" fill="#224466"/>
+<circle cx="98.0" cy="373.0" r="4" fill="#224466"/>
+<line x1="83.0" y1="385.0" x2="97.0" y2="385.0" stroke="#224466" stroke-width="2"/>
+<line x1="242.5" y1="359.0" x2="242.5" y2="351.0" stroke="#ffa500" stroke-width="2"/>
+<circle cx="242.5" cy="349.0" r="3" fill="#ffa500"/>
+<rect x="222.5" y="359.0" width="40" height="34" rx="8" fill="#fff4e0" stroke="#ffa500" stroke-width="2"/>
+<circle cx="234.5" cy="373.0" r="4" fill="#224466"/>
+<circle cx="250.5" cy="373.0" r="4" fill="#224466"/>
+<line x1="235.5" y1="385.0" x2="249.5" y2="385.0" stroke="#224466" stroke-width="2"/>
+<line x1="395.0" y1="359.0" x2="395.0" y2="351.0" stroke="#ffa500" stroke-width="2"/>
+<circle cx="395.0" cy="349.0" r="3" fill="#ffa500"/>
+<rect x="375.0" y="359.0" width="40" height="34" rx="8" fill="#fff4e0" stroke="#ffa500" stroke-width="2"/>
+<circle cx="387.0" cy="373.0" r="4" fill="#224466"/>
+<circle cx="403.0" cy="373.0" r="4" fill="#224466"/>
+<line x1="388.0" y1="385.0" x2="402.0" y2="385.0" stroke="#224466" stroke-width="2"/>
+<line x1="547.5" y1="359.0" x2="547.5" y2="351.0" stroke="#ffa500" stroke-width="2"/>
+<circle cx="547.5" cy="349.0" r="3" fill="#ffa500"/>
+<rect x="527.5" y="359.0" width="40" height="34" rx="8" fill="#fff4e0" stroke="#ffa500" stroke-width="2"/>
+<circle cx="539.5" cy="373.0" r="4" fill="#224466"/>
+<circle cx="555.5" cy="373.0" r="4" fill="#224466"/>
+<line x1="540.5" y1="385.0" x2="554.5" y2="385.0" stroke="#224466" stroke-width="2"/>
+<line x1="700.0" y1="359.0" x2="700.0" y2="351.0" stroke="#ffa500" stroke-width="2"/>
+<circle cx="700.0" cy="349.0" r="3" fill="#ffa500"/>
+<rect x="680.0" y="359.0" width="40" height="34" rx="8" fill="#fff4e0" stroke="#ffa500" stroke-width="2"/>
+<circle cx="692.0" cy="373.0" r="4" fill="#224466"/>
+<circle cx="708.0" cy="373.0" r="4" fill="#224466"/>
+<line x1="693.0" y1="385.0" x2="707.0" y2="385.0" stroke="#224466" stroke-width="2"/>
+<line x1="90.0" y1="350.0" x2="90.0" y2="292.0" stroke="#6c8aa3" stroke-width="2" marker-end="url(#ag)"/>
+<line x1="242.5" y1="350.0" x2="242.5" y2="292.0" stroke="#6c8aa3" stroke-width="2" marker-end="url(#ag)"/>
+<line x1="395.0" y1="350.0" x2="395.0" y2="292.0" stroke="#6c8aa3" stroke-width="2" marker-end="url(#ag)"/>
+<line x1="547.5" y1="350.0" x2="547.5" y2="292.0" stroke="#6c8aa3" stroke-width="2" marker-end="url(#ag)"/>
+<line x1="700.0" y1="350.0" x2="700.0" y2="292.0" stroke="#6c8aa3" stroke-width="2" marker-end="url(#ag)"/>
+<line x1="114.0" y1="377.0" x2="218.5" y2="377.0" stroke="#ffa500" stroke-width="2" marker-end="url(#ao)"/>
+<path d="M155.2,363.0 L170.2,363.0 L177.2,370.0 L177.2,391.0 L155.2,391.0 Z" fill="#ffffff" stroke="#ffa500" stroke-width="2"/>
+<line x1="159.2" y1="376.0" x2="173.2" y2="376.0" stroke="#ffa500" stroke-width="1.5"/>
+<line x1="159.2" y1="382.0" x2="173.2" y2="382.0" stroke="#ffa500" stroke-width="1.5"/>
+<line x1="266.5" y1="377.0" x2="371.0" y2="377.0" stroke="#ffa500" stroke-width="2" marker-end="url(#ao)"/>
+<path d="M307.8,363.0 L322.8,363.0 L329.8,370.0 L329.8,391.0 L307.8,391.0 Z" fill="#ffffff" stroke="#ffa500" stroke-width="2"/>
+<line x1="311.8" y1="376.0" x2="325.8" y2="376.0" stroke="#ffa500" stroke-width="1.5"/>
+<line x1="311.8" y1="382.0" x2="325.8" y2="382.0" stroke="#ffa500" stroke-width="1.5"/>
+<line x1="419.0" y1="377.0" x2="523.5" y2="377.0" stroke="#ffa500" stroke-width="2" marker-end="url(#ao)"/>
+<path d="M460.2,363.0 L475.2,363.0 L482.2,370.0 L482.2,391.0 L460.2,391.0 Z" fill="#ffffff" stroke="#ffa500" stroke-width="2"/>
+<line x1="464.2" y1="376.0" x2="478.2" y2="376.0" stroke="#ffa500" stroke-width="1.5"/>
+<line x1="464.2" y1="382.0" x2="478.2" y2="382.0" stroke="#ffa500" stroke-width="1.5"/>
+<line x1="571.5" y1="377.0" x2="676.0" y2="377.0" stroke="#ffa500" stroke-width="2" marker-end="url(#ao)"/>
+<path d="M612.8,363.0 L627.8,363.0 L634.8,370.0 L634.8,391.0 L612.8,391.0 Z" fill="#ffffff" stroke="#ffa500" stroke-width="2"/>
+<line x1="616.8" y1="376.0" x2="630.8" y2="376.0" stroke="#ffa500" stroke-width="1.5"/>
+<line x1="616.8" y1="382.0" x2="630.8" y2="382.0" stroke="#ffa500" stroke-width="1.5"/>
+</svg>

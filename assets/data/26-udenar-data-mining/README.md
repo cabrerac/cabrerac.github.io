@@ -5,7 +5,7 @@ They are built by a private build script.
 
 | File | Items | Use |
 | --- | ---: | --- |
-| nutricion-papers.csv | 320 | Individual lab notebooks |
+| nutricion-papers.csv (built at run time from [OpenAlex](https://openalex.org), not redistributed) | about 320 | Individual lab notebooks |
 | inclusion-social.csv | 298 | Group G4 |
 | vivienda.csv | 324 | Group G5 |
 | medio-ambiente.csv | 335 | Group G3 |

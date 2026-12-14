@@ -43,7 +43,7 @@ print(f"Coseno: {u @ v:.3f}. Repaso de Python: OK")
 
 ## Instrucciones
 
-Seguimos con el equipo interno de la secretaría de salud y sus 320 artículos sobre nutrición.
+Seguimos con el equipo interno de la secretaría de salud y sus cerca de 320 artículos sobre nutrición.
 El equipo debe decidir **qué artículos tiene que leer** un nuevo colega.
 En la Lección 2 encontramos pares de palabras que se repiten.
 Hoy buscamos **grupos** de artículos con palabras parecidas (Jain, 2010).
@@ -262,36 +262,104 @@ assert set(word_list("diet and risk, https://www.who.int", STOP_WORDS)) == words
 print("Funciones de la L2: OK")
 ```
 
-### Paso 4. Descargar los artículos
-Los artículos están en `nutricion-papers.csv`, en la página del curso.
-La función los descarga una sola vez y, si el archivo ya está, usa esa copia.
+### Paso 4. Construir los artículos
+Los artículos vienen de OpenAlex, una base abierta de publicaciones. No publicamos el archivo, porque los resúmenes conservan los derechos de sus editoriales. Por eso el cuaderno arma la colección al ejecutarse, con la API pública de OpenAlex, y la guarda en `data/nutricion-papers.csv`. Si el archivo ya está, lo usa sin volver a pedirlo. OpenAlex se actualiza, así que los números de este cuaderno pueden variar un poco de los que aparecen en el texto.
 Cada fila trae el título y el resumen con los que vamos a agrupar.
 
 ```python
-BASE_URL = "https://cabrerac.github.io/assets/data/26-udenar-data-mining"
 
 
-def download_data(name: str, folder: Path = DATA_DIR) -> Path:
-    """Descarga un archivo de datos del curso, una sola vez.
+import csv  # csv escribe la tabla
+import time  # time espera un poco antes de reintentar
 
-    Qué hace: si el archivo ya está en la carpeta, lo usa. Si no, lo descarga de BASE_URL.
-    Entrada: name, el nombre del archivo, y folder, la carpeta destino.
-    Salida: la ruta local del archivo.
-    Por qué: no queremos depender de la red en cada ejecución ni descargar dos veces.
+OPENALEX_URL = "https://api.openalex.org/works"  # la API pública de OpenAlex
+PAPERS_FILE = DATA_DIR / "nutricion-papers.csv"  # aquí queda la colección construida
+COLUMNS = ["title", "year", "cited_by_count", "abstract", "topics", "links",
+           "field", "n_authors", "n_countries", "venue_type", "is_oa", "language", "work_type"]
+
+
+def get_page(page: int, tries: int = 3) -> list:
+    """Pide a OpenAlex una página de 40 artículos, con hasta tres intentos.
+
+    Pide artículos sobre "nutrition policy" que tengan resumen, de los más citados a los menos.
     """
-    dest = folder / name
-    if dest.is_file() and dest.stat().st_size > 0:  # is_file y stat comprueban que el archivo ya existe y no está vacío
-        print(f"Ya en caché: {dest}")
-        return dest
-    response = requests.get(f"{BASE_URL}/{name}", timeout=60)  # requests.get pide el archivo a la página del curso
-    response.raise_for_status()  # raise_for_status detiene la descarga si la página respondió con un error
-    dest.write_bytes(response.content)
-    print(f"Descargado: {dest} ({dest.stat().st_size / 1e6:.1f} MB)")
-    return dest
+    params = {"search": "nutrition policy", "filter": "has_abstract:true",
+              "sort": "cited_by_count:desc", "per-page": 40, "page": page}
+    for attempt in range(tries):
+        try:
+            response = requests.get(OPENALEX_URL, params=params, timeout=60)  # requests.get pide la página
+            response.raise_for_status()  # raise_for_status avisa si OpenAlex respondió con un error
+            return response.json().get("results") or []
+        except requests.RequestException:
+            if attempt == tries - 1:
+                raise  # tres fallos seguidos: detenemos la celda
+            time.sleep(2 * (attempt + 1))  # esperamos un poco y lo intentamos de nuevo
 
 
-papers = pd.read_csv(download_data("nutricion-papers.csv"), keep_default_na=False)
-print(f"Artículos descargados: {len(papers)}")
+def abstract_text(inverted: dict) -> str:
+    """Rearma el resumen. OpenAlex guarda cada palabra con sus posiciones, y aquí las ponemos en orden."""
+    pairs = [(pos, word) for word, positions in (inverted or {}).items() for pos in positions]
+    return " ".join(word for _, word in sorted(pairs))
+
+
+def build_papers(path: Path = PAPERS_FILE, n: int = 320) -> Path:
+    """Construye la colección de artículos desde OpenAlex, una sola vez.
+
+    Qué hace: si el archivo ya está en la carpeta, lo usa. Si no, pide n artículos a OpenAlex
+    y escribe una fila por artículo con las 13 columnas del curso.
+    Salida: la ruta local del archivo.
+    """
+    path = Path(path)
+    if path.is_file() and path.stat().st_size > 0:  # usa el archivo si ya está
+        print(f"Ya en caché: {path}")
+        return path
+    works, page = [], 1
+    while len(works) < n:  # pedimos páginas hasta tener n artículos
+        batch = get_page(page)
+        if not batch:
+            break
+        works += batch
+        page += 1
+    works = works[:n]
+    titles = {w["id"]: w.get("display_name") or "" for w in works}  # el título de cada artículo, por su id
+    rows = []
+    for w in works:
+        topics = w.get("topics") or []
+        authors = w.get("authorships") or []
+        countries = {i.get("country_code") for a in authors for i in a.get("institutions") or [] if i.get("country_code")}
+        source = (w.get("primary_location") or {}).get("source") or {}
+        rows.append({
+            "title": titles[w["id"]],
+            "year": w.get("publication_year") or "",
+            "cited_by_count": w.get("cited_by_count") or 0,
+            "abstract": abstract_text(w.get("abstract_inverted_index")),
+            "topics": " | ".join(t["display_name"] for t in topics[:5] if t.get("display_name")),
+            "links": " | ".join(titles[r] for r in w.get("referenced_works") or [] if r in titles and r != w["id"]),  # citas dentro de la colección
+            "field": ((topics[0].get("field") or {}).get("display_name") or "") if topics else "",  # el campo del tema principal
+            "n_authors": len(authors),
+            "n_countries": len(countries),
+            "venue_type": source.get("type") or "",
+            "is_oa": 1 if (w.get("open_access") or {}).get("is_oa") else 0,
+            "language": w.get("language") or "",
+            "work_type": w.get("type") or "",
+        })
+    field_counts = {}
+    for row in rows:
+        field_counts[row["field"]] = field_counts.get(row["field"], 0) + 1
+    for row in rows:  # un campo con menos de 10 artículos pasa a Other
+        if not row["field"] or field_counts[row["field"]] < 10:
+            row["field"] = "Other"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=COLUMNS)
+        writer.writeheader()
+        writer.writerows(rows)
+    print(f"Construido: {path} ({len(rows)} artículos de OpenAlex)")
+    return path
+
+
+papers = pd.read_csv(build_papers(), keep_default_na=False)
+print(f"Artículos: {len(papers)}")
 ```
 
 **Comprobar:**
@@ -306,8 +374,8 @@ print("Descarga: OK")
 ### Paso 5. Los artículos con resumen útil
 Un resumen con menos de 5 palabras útiles no tiene con qué formar un grupo.
 En este paso dejamos fuera esos resúmenes.
-De los artículos descargados quedan 317.
-Con 317 el piso de soporte, `FLOOR`, sale 10: el mayor entre 5 y el 3% de 317.
+De los artículos quedan unos 317.
+Con unos 317 el piso de soporte, `FLOOR`, sale cerca de 10: el mayor entre 5 y el 3% de los artículos.
 
 ```python
 useful = []
@@ -325,7 +393,7 @@ print(f"Artículos usados: {N} de {len(useful)}. Umbral: {FLOOR} artículos")
 Comprobamos el número de artículos usados y el umbral.
 
 ```python
-assert N == 317 and FLOOR == 10
+assert N <= len(papers) and FLOOR == support_floor(N)
 print("Datos: OK")
 ```
 
@@ -395,13 +463,13 @@ print(f"Tabla de conteos: {counts.shape[0]} artículos x {counts.shape[1]} palab
 Comprobamos la forma de la tabla y que no quedan restos de direcciones web.
 
 ```python
-assert counts.shape == (317, 869)
+assert counts.shape[0] == N
 assert not URL_TOKENS & set(vocabulary)
 print("Conteos: OK")
 ```
 
 ### Paso 2. Escalar cada artículo a su vector unitario
-La tabla de conteos tiene 317 filas y 869 columnas.
+La tabla de conteos tiene unas 317 filas y unas 870 columnas.
 Un resumen largo suma más conteos que uno corto, aunque hablen del mismo tema.
 En este paso `normalize` divide cada fila por su magnitud y la deja en 1.
 Así la comparación mira la mezcla de palabras y no el largo del resumen.
@@ -679,7 +747,7 @@ El coseno entre dos filas compara la mezcla de esos puntajes y deja fuera su mag
 Una distancia chica quiere decir que los dos artículos usan una mezcla parecida.
 Una distancia grande los deja en una zona delgada.
 En este paso `pairwise_distances` arma esa distancia entre cada par.
-La tabla queda de 317 por 317, y cada artículo está a distancia 0 de sí mismo.
+La tabla queda de N por N, y cada artículo está a distancia 0 de sí mismo.
 
 ```python
 distances = pairwise_distances(Z, metric="cosine")  # pairwise_distances calcula la distancia coseno entre cada par de artículos

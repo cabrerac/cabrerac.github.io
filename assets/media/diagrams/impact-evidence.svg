@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Change in task time with AI: a lab study above the dashed line, and the forecast, perceived and measured change in a field study below it. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 790 510" width="790" height="510">
+<defs><style type="text/css"><![CDATA[
+ text { font-family:Segoe UI, Helvetica, Arial, sans-serif; fill:#224466; }
+ .t { font-size:26px; font-weight:600; text-anchor:middle; }
+ .s { font-size:22px; text-anchor:middle; }
+ .x { font-size:18px; text-anchor:middle; }
+ .b { font-size:30px; font-weight:700; text-anchor:middle; }
+ .l { text-anchor:start; }
+ .e { text-anchor:end; }
+]]></style>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#224466"/></marker>
+<marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffa500"/></marker>
+<marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6c8aa3"/></marker>
+</defs>
+<rect x="171.8" y="85.0" width="223.2" height="50" rx="4" fill="#d9e8f5" stroke="#224466" stroke-width="2"/>
+<text x="30.0" y="116.0" class="x l">lab</text>
+<text x="161.8" y="116.0" class="x e">-55.8%</text>
+<line x1="20.0" y1="165.0" x2="770.0" y2="165.0" stroke="#6c8aa3" stroke-width="2" stroke-dasharray="7 5"/>
+<rect x="299.0" y="200.0" width="96.0" height="50" rx="4" fill="#e8f0f8" stroke="#224466" stroke-width="2"/>
+<text x="30.0" y="231.0" class="x l">forecast</text>
+<text x="289.0" y="231.0" class="x e">-24%</text>
+<rect x="315.0" y="300.0" width="80.0" height="50" rx="4" fill="#e8f0f8" stroke="#224466" stroke-width="2"/>
+<text x="30.0" y="331.0" class="x l">perceived</text>
+<text x="305.0" y="331.0" class="x e">-20%</text>
+<rect x="395.0" y="400.0" width="76.0" height="50" rx="4" fill="#fff4e0" stroke="#ffa500" stroke-width="2"/>
+<text x="30.0" y="431.0" class="x l">measured</text>
+<text x="481.0" y="431.0" class="x l">+19%</text>
+<line x1="395.0" y1="60.0" x2="395.0" y2="470.0" stroke="#224466" stroke-width="2"/>
+</svg>

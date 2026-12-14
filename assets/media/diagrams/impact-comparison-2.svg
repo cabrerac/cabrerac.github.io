@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Impact comparison, step 2: the same requirement built by a person. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 790 510" width="790" height="510">
+<defs><style type="text/css"><![CDATA[
+ text { font-family:Segoe UI, Helvetica, Arial, sans-serif; fill:#224466; }
+ .t { font-size:26px; font-weight:600; text-anchor:middle; }
+ .s { font-size:22px; text-anchor:middle; }
+ .x { font-size:18px; text-anchor:middle; }
+ .b { font-size:30px; font-weight:700; text-anchor:middle; }
+ .l { text-anchor:start; }
+ .e { text-anchor:end; }
+]]></style>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#224466"/></marker>
+<marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffa500"/></marker>
+<marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6c8aa3"/></marker>
+</defs>
+<rect x="30.0" y="70.0" width="160" height="60" rx="8" fill="#d9e8f5" stroke="#224466" stroke-width="2"/>
+<text x="110.0" y="106.3" class="x">requirement</text>
+<line x1="300.0" y1="92.0" x2="300.0" y2="84.0" stroke="#ffa500" stroke-width="2"/>
+<circle cx="300.0" cy="82.0" r="3" fill="#ffa500"/>
+<rect x="280.0" y="92.0" width="40" height="34" rx="8" fill="#fff4e0" stroke="#ffa500" stroke-width="2"/>
+<circle cx="292.0" cy="106.0" r="4" fill="#224466"/>
+<circle cx="308.0" cy="106.0" r="4" fill="#224466"/>
+<line x1="293.0" y1="118.0" x2="307.0" y2="118.0" stroke="#224466" stroke-width="2"/>
+<line x1="360.0" y1="92.0" x2="360.0" y2="84.0" stroke="#ffa500" stroke-width="2"/>
+<circle cx="360.0" cy="82.0" r="3" fill="#ffa500"/>
+<rect x="340.0" y="92.0" width="40" height="34" rx="8" fill="#fff4e0" stroke="#ffa500" stroke-width="2"/>
+<circle cx="352.0" cy="106.0" r="4" fill="#224466"/>
+<circle cx="368.0" cy="106.0" r="4" fill="#224466"/>
+<line x1="353.0" y1="118.0" x2="367.0" y2="118.0" stroke="#224466" stroke-width="2"/>
+<line x1="420.0" y1="92.0" x2="420.0" y2="84.0" stroke="#ffa500" stroke-width="2"/>
+<circle cx="420.0" cy="82.0" r="3" fill="#ffa500"/>
+<rect x="400.0" y="92.0" width="40" height="34" rx="8" fill="#fff4e0" stroke="#ffa500" stroke-width="2"/>
+<circle cx="412.0" cy="106.0" r="4" fill="#224466"/>
+<circle cx="428.0" cy="106.0" r="4" fill="#224466"/>
+<line x1="413.0" y1="118.0" x2="427.0" y2="118.0" stroke="#224466" stroke-width="2"/>
+<rect x="500.0" y="70.0" width="120" height="60" rx="8" fill="#d9e8f5" stroke="#224466" stroke-width="2"/>
+<text x="560.0" y="106.3" class="x">code</text>
+<line x1="190.0" y1="100.0" x2="272.0" y2="100.0" stroke="#224466" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="448.0" y1="100.0" x2="498.0" y2="100.0" stroke="#224466" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="30.0" y="200.0" width="160" height="60" rx="8" fill="#d9e8f5" stroke="#224466" stroke-width="2"/>
+<text x="110.0" y="236.3" class="x">requirement</text>
+<circle cx="360.0" cy="218.0" r="11" fill="#ffffff" stroke="#224466" stroke-width="2"/>
+<path d="M340.0,254.0 Q340.0,232.0 360.0,232.0 Q380.0,232.0 380.0,254.0 Z" fill="#ffffff" stroke="#224466" stroke-width="2"/>
+<rect x="500.0" y="200.0" width="120" height="60" rx="8" fill="#d9e8f5" stroke="#224466" stroke-width="2"/>
+<text x="560.0" y="236.3" class="x">code</text>
+<line x1="190.0" y1="230.0" x2="330.0" y2="230.0" stroke="#224466" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="392.0" y1="230.0" x2="498.0" y2="230.0" stroke="#224466" stroke-width="2" marker-end="url(#ar)"/>
+</svg>

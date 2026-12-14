@@ -2,7 +2,7 @@
 
 ### Resources
 
-- [Course data: nutricion-papers.csv](https://cabrerac.github.io/assets/data/26-udenar-data-mining/nutricion-papers.csv)
+- [Course data: nutricion-papers.csv, built from OpenAlex](https://openalex.org)
 - [OpenAlex](https://openalex.org/)
 
 ### References

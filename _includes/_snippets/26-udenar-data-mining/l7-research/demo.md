@@ -30,7 +30,7 @@
                 <p>The task of Lecture 6, from the start.</p>
                 <ul>
                     <li><b>The question:</b> from its abstract, should our new colleague read this paper?</li>
-                    <li><b>The data:</b> <a href="https://cabrerac.github.io/assets/data/26-udenar-data-mining/nutricion-papers.csv" target="_blank">nutricion-papers.csv</a>, 318 papers from OpenAlex (<a href="https://arxiv.org/abs/2205.01833" target="_blank" rel="noopener noreferrer">Priem et al., 2022</a>)</li>
+                    <li><b>The data:</b> nutricion-papers.csv, about 320 papers built at run time from <a href="https://openalex.org" target="_blank" rel="noopener noreferrer">OpenAlex</a> (<a href="https://arxiv.org/abs/2205.01833" target="_blank" rel="noopener noreferrer">Priem et al., 2022</a>)</li>
                     <li><b>Success:</b> beat the majority class on 64 papers kept apart</li>
                     <li><b>The rule:</b> each agent shows its progress and waits for us before it moves on</li>
                 </ul>

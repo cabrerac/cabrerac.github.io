@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Two logs: agent records from development on the left, adaptation events from the product on the right, read by one person. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 790 510" width="790" height="510">
+<defs><style type="text/css"><![CDATA[
+ text { font-family:Segoe UI, Helvetica, Arial, sans-serif; fill:#224466; }
+ .t { font-size:26px; font-weight:600; text-anchor:middle; }
+ .s { font-size:22px; text-anchor:middle; }
+ .x { font-size:18px; text-anchor:middle; }
+ .b { font-size:30px; font-weight:700; text-anchor:middle; }
+ .l { text-anchor:start; }
+ .e { text-anchor:end; }
+]]></style>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#224466"/></marker>
+<marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffa500"/></marker>
+<marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6c8aa3"/></marker>
+</defs>
+<line x1="140.0" y1="94.0" x2="140.0" y2="86.0" stroke="#ffa500" stroke-width="2"/>
+<circle cx="140.0" cy="84.0" r="3" fill="#ffa500"/>
+<rect x="120.0" y="94.0" width="40" height="34" rx="8" fill="#fff4e0" stroke="#ffa500" stroke-width="2"/>
+<circle cx="132.0" cy="108.0" r="4" fill="#224466"/>
+<circle cx="148.0" cy="108.0" r="4" fill="#224466"/>
+<line x1="133.0" y1="120.0" x2="147.0" y2="120.0" stroke="#224466" stroke-width="2"/>
+<line x1="200.0" y1="94.0" x2="200.0" y2="86.0" stroke="#ffa500" stroke-width="2"/>
+<circle cx="200.0" cy="84.0" r="3" fill="#ffa500"/>
+<rect x="180.0" y="94.0" width="40" height="34" rx="8" fill="#fff4e0" stroke="#ffa500" stroke-width="2"/>
+<circle cx="192.0" cy="108.0" r="4" fill="#224466"/>
+<circle cx="208.0" cy="108.0" r="4" fill="#224466"/>
+<line x1="193.0" y1="120.0" x2="207.0" y2="120.0" stroke="#224466" stroke-width="2"/>
+<line x1="260.0" y1="94.0" x2="260.0" y2="86.0" stroke="#ffa500" stroke-width="2"/>
+<circle cx="260.0" cy="84.0" r="3" fill="#ffa500"/>
+<rect x="240.0" y="94.0" width="40" height="34" rx="8" fill="#fff4e0" stroke="#ffa500" stroke-width="2"/>
+<circle cx="252.0" cy="108.0" r="4" fill="#224466"/>
+<circle cx="268.0" cy="108.0" r="4" fill="#224466"/>
+<line x1="253.0" y1="120.0" x2="267.0" y2="120.0" stroke="#224466" stroke-width="2"/>
+<rect x="500.0" y="70.0" width="180" height="70" rx="8" fill="#d9e8f5" stroke="#224466" stroke-width="2"/>
+<text x="590.0" y="114.1" class="t">product</text>
+<line x1="395.0" y1="40.0" x2="395.0" y2="340.0" stroke="#6c8aa3" stroke-width="2" stroke-dasharray="7 5"/>
+<path d="M115.0,235.0 L115.0,295.0 A85.0,12 0 0 0 285.0,295.0 L285.0,235.0" fill="#d9e8f5" stroke="#224466" stroke-width="2"/>
+<ellipse cx="200.0" cy="235.0" rx="85.0" ry="12" fill="#d9e8f5" stroke="#224466" stroke-width="2"/>
+<text x="200.0" y="277.0" class="x">records</text>
+<path d="M505.0,235.0 L505.0,295.0 A85.0,12 0 0 0 675.0,295.0 L675.0,235.0" fill="#d9e8f5" stroke="#224466" stroke-width="2"/>
+<ellipse cx="590.0" cy="235.0" rx="85.0" ry="12" fill="#d9e8f5" stroke="#224466" stroke-width="2"/>
+<text x="590.0" y="277.0" class="x">events</text>
+<line x1="200.0" y1="140.0" x2="200.0" y2="220.0" stroke="#224466" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="590.0" y1="140.0" x2="590.0" y2="220.0" stroke="#224466" stroke-width="2" marker-end="url(#ar)"/>
+<circle cx="395.0" cy="428.0" r="11" fill="#ffffff" stroke="#224466" stroke-width="2"/>
+<path d="M375.0,464.0 Q375.0,442.0 395.0,442.0 Q415.0,442.0 415.0,464.0 Z" fill="#ffffff" stroke="#224466" stroke-width="2"/>
+<line x1="240.0" y1="305.0" x2="365.0" y2="420.0" stroke="#6c8aa3" stroke-width="2" marker-end="url(#ag)"/>
+<line x1="550.0" y1="305.0" x2="425.0" y2="420.0" stroke="#6c8aa3" stroke-width="2" marker-end="url(#ag)"/>
+</svg>
