@@ -1,7 +1,7 @@
 ---
 course_code: 27-camb-aiase
 title: Measuring Impact
-description: Lecture 7 asks how we know whether AI helped. We look at the evidence on developers working with GenAI, which is mixed. We then set out how to measure impact, from goals and metrics to a comparison against a hand baseline, and the threats to its validity. We close with guidelines for the project and with the value of AI adoption for an organisation.
+description: Lecture 7 asks how we know whether AI helped. We look at the evidence on developers working with GenAI, which is mixed. We then set out how to measure impact, from goals and metrics to a comparison against a hand baseline, and the threats to its validity. We use DOAgent to monitor the impact of AI in the process, reading the metrics from its records. We close with guidelines for the project and with the value of AI adoption for an organisation.
 session: 7
 start_time: 09:00 am
 end_time: 09:55 am
@@ -12,12 +12,13 @@ position: Assistant Research Professor
 department: Department of Computer Science and Technology
 institution: University of Cambridge
 layout: lecture
-visible: false
+visible: true
 lecture_code: l7-impact
 lecture_date: 05/03/2027
 permalink: /teaching/27-camb-aiase/l7-impact/
-notebook_title: Measuring Impact
-notebook_description: Practical 7. Two requirements built by hand and compared with the AI-assisted path, using the guidelines from the lecture.
+external_url: https://mlatcl.github.io/aiase/lectures/07-measuring-impact.html
+notebook_title: Measuring the Action Tracker
+notebook_description: Demo notebook for Lecture 7. DOAgent wraps the Lecture 5 pipeline, and the impact metrics come from its records.
 ---
 
 <!-- SLIDES: -->
@@ -62,6 +63,20 @@ notebook_description: Practical 7. Two requirements built by hand and compared w
 
 <!-- SLIDES: -->
 
+# Monitoring
+
+<!-- end SLIDES: -->
+
+{% include _snippets/doagent-in-brief.md %}
+
+{% include _snippets/doagent-principles.md %}
+
+{% include _snippets/mas-records-comparison.md %}
+
+{% include _snippets/doagent-impact-monitoring.md %}
+
+<!-- SLIDES: -->
+
 # Guidelines
 
 <!-- end SLIDES: -->
@@ -75,6 +90,14 @@ notebook_description: Practical 7. Two requirements built by hand and compared w
 <!-- end SLIDES: -->
 
 {% include _snippets/adoption_process.md %}
+
+<!-- SLIDES: -->
+
+# Demo
+
+<!-- end SLIDES: -->
+
+{% include _snippets/action-tracker-doagent.md %}
 
 {% include _snippets/27-camb-aiase/l7-impact/conclusions.md %}
 

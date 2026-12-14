@@ -1,7 +1,7 @@
 ---
 course_code: 27-camb-aiase
-title: Multi-Agent Systems and Deployment
-description: Lecture 5 turns the AI-augmented SDLC from Lecture 4 into a working multi-agent system. We start from agents and multi-agent systems, then map the SDLC roles onto agents that pass artefacts to each other. We keep every message and decision as data with DOAgent, deploy the pipeline from fixtures to a sandbox repository, and close with its limits.
+title: Multi-Agent Systems in the SDLC
+description: Lecture 5 turns the AI-augmented SDLC from Lecture 4 into a multi-agent system. We start from agents and multi-agent systems, then map the SDLC roles onto agents that pass artefacts to each other. We look at how to orchestrate them, how they communicate, and where a person steps in, with a meeting-notes to action tracker as the running example. We close with their limits.
 session: 5
 start_time: 09:00 am
 end_time: 09:55 am
@@ -12,12 +12,13 @@ position: Assistant Research Professor
 department: Department of Computer Science and Technology
 institution: University of Cambridge
 layout: lecture
-visible: false
-lecture_code: l5-mas-deployment
+visible: true
+lecture_code: l5-mas
 lecture_date: 19/02/2027
-permalink: /teaching/27-camb-aiase/l5-mas-deployment/
-notebook_title: Multi-Agent Systems and Deployment
-notebook_description: Practical 5. The SDLC roles of the triage desk project as agents, first with LangGraph and then with LangGraph and DOAgent, and a first deployment on fixtures.
+permalink: /teaching/27-camb-aiase/l5-mas/
+external_url: https://mlatcl.github.io/aiase/lectures/05-mas.html
+notebook_title: Action Tracker with LangGraph
+notebook_description: Demo notebook for Lecture 5. A LangGraph pipeline where requirements, developer and tester agents build the meeting-notes to action tracker, with a human check at the end.
 ---
 
 <!-- SLIDES: -->
@@ -26,7 +27,7 @@ notebook_description: Practical 5. The SDLC roles of the triage desk project as 
 
 <!-- end SLIDES: -->
 
-{% include _snippets/27-camb-aiase/l5-mas-deployment/last-time.md %}
+{% include _snippets/27-camb-aiase/l5-mas/last-time.md %}
 
 <!-- SLIDES: -->
 
@@ -39,6 +40,8 @@ notebook_description: Practical 5. The SDLC roles of the triage desk project as 
 {% include _snippets/agentic-ai-definition-loop-full.md %}
 
 {% include _snippets/agentic-ai-definition-types.md %}
+
+{% include _snippets/agentic-ai-examples.md %}
 
 <!-- SLIDES: -->
 
@@ -72,23 +75,21 @@ notebook_description: Practical 5. The SDLC roles of the triage desk project as 
 
 <!-- SLIDES: -->
 
-# Records
+# Orchestration
 
 <!-- end SLIDES: -->
 
-{% include _snippets/doagent-in-brief.md %}
+{% include _snippets/mas-orchestration.md %}
 
-{% include _snippets/doagent-principles.md %}
-
-{% include _snippets/mas-records-comparison.md %}
+{% include _snippets/action-tracker-pipeline.md %}
 
 <!-- SLIDES: -->
 
-# Deployment
+# People
 
 <!-- end SLIDES: -->
 
-{% include _snippets/mas-deployment.md %}
+{% include _snippets/mas-human-in-the-loop.md %}
 
 <!-- SLIDES: -->
 
@@ -98,9 +99,17 @@ notebook_description: Practical 5. The SDLC roles of the triage desk project as 
 
 {% include _snippets/agentic-ai-limits.md %}
 
-{% include _snippets/27-camb-aiase/l5-mas-deployment/conclusions.md %}
+<!-- SLIDES: -->
+
+# Demo
+
+<!-- end SLIDES: -->
+
+{% include _snippets/action-tracker-langgraph.md %}
+
+{% include _snippets/27-camb-aiase/l5-mas/conclusions.md %}
 
 
-{% include _snippets/27-camb-aiase/l5-mas-deployment/resources.md %}
+{% include _snippets/27-camb-aiase/l5-mas/resources.md %}
 
-{% include _snippets/27-camb-aiase/l5-mas-deployment/practical.md %}
+{% include _snippets/27-camb-aiase/l5-mas/practical.md %}

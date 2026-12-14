@@ -25,9 +25,9 @@
     <div class="row" style="height: 100%">
         <div class="columns" style="width: 100%">
             <div class="column vertical-middle text-center" style="width: 50%">
-                <p><b>Validity</b></p>
-                <img class="external-svg" src="{{ site.url }}/assets/media/images/prompt-variability.png" alt="Prompt Variability" style="max-height: 280px; max-width: 100%; width: auto;">
-                <p>Write down the threats, and repeat the runs</p>
+                <p><b>Records</b></p>
+                <img class="external-svg" src="{{ site.url }}/assets/media/diagrams/doagent-architecture.svg" alt="DOAgent architecture" style="max-height: 280px; max-width: 100%; width: auto;">
+                <p>DOAgent records give the metrics of the process</p>
             </div>
             <div class="column vertical-middle text-center" style="width: 50%">
                 <p><b>Value</b></p>

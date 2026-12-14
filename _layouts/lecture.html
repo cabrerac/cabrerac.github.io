@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="{{ page.lang | default: site.lang | default: "en" }}">
-  {% include head.html %}
+  {% include head.html %}{% if page.external_url %}
+  <meta http-equiv="refresh" content="0; url={{ page.external_url }}">{% endif %}
   <body class="container {{ page.body_class }}{% if page.sidebar %} with-sidebar{% endif %}">
     <a class="skip-link" href="#content">Skip to content</a>
     {% include header.html %}
-    <main id="content" class="main{% if page.sidebar %} main--with-sidebar{% endif %}">
+    <main id="content" class="main{% if page.sidebar %} main--with-sidebar{% endif %}">{% if page.external_url %}
+      <p class="item-description">This lecture is on the ML@CL site: <a href="{{ page.external_url }}">{{ page.external_url }}</a></p>{% endif %}
       {% assign course = site.courses | where: "course_code", page.course_code | first %}
       {% include course_up_nav.html %}
       {% if page.title %}

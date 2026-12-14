@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- LLM in the loop, step 2: Analyse and Plan become one LLM step, Synthesize. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 790 510" width="790" height="510">
+<defs><style type="text/css"><![CDATA[
+ text { font-family:Segoe UI, Helvetica, Arial, sans-serif; fill:#224466; }
+ .t { font-size:26px; font-weight:600; text-anchor:middle; }
+ .s { font-size:22px; text-anchor:middle; }
+ .x { font-size:18px; text-anchor:middle; }
+ .b { font-size:30px; font-weight:700; text-anchor:middle; }
+ .l { text-anchor:start; }
+ .e { text-anchor:end; }
+]]></style>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#224466"/></marker>
+<marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffa500"/></marker>
+<marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6c8aa3"/></marker>
+</defs>
+<rect x="235.0" y="405.0" width="320" height="70" rx="8" fill="#d9e8f5" stroke="#224466" stroke-width="2"/>
+<text x="395.0" y="449.1" class="t">managed system</text>
+<path d="M235,440 L140,440 L140,187" fill="none" stroke="#224466" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="70.0" y="115.0" width="140" height="70" rx="8" fill="#d9e8f5" stroke="#224466" stroke-width="2"/>
+<text x="140.0" y="159.1" class="t">Monitor</text>
+<rect x="255.0" y="115.0" width="280" height="70" rx="8" fill="#fff4e0" stroke="#ffa500" stroke-width="2"/>
+<text x="395.0" y="159.1" class="t">Synthesize</text>
+<rect x="580.0" y="115.0" width="140" height="70" rx="8" fill="#d9e8f5" stroke="#224466" stroke-width="2"/>
+<text x="650.0" y="159.1" class="t">Execute</text>
+<line x1="210.0" y1="150.0" x2="253.0" y2="150.0" stroke="#224466" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="535.0" y1="150.0" x2="578.0" y2="150.0" stroke="#224466" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="395.0" y1="64.0" x2="395.0" y2="56.0" stroke="#ffa500" stroke-width="2"/>
+<circle cx="395.0" cy="54.0" r="3" fill="#ffa500"/>
+<rect x="375.0" y="64.0" width="40" height="34" rx="8" fill="#fff4e0" stroke="#ffa500" stroke-width="2"/>
+<circle cx="387.0" cy="78.0" r="4" fill="#224466"/>
+<circle cx="403.0" cy="78.0" r="4" fill="#224466"/>
+<line x1="388.0" y1="90.0" x2="402.0" y2="90.0" stroke="#224466" stroke-width="2"/>
+<line x1="395.0" y1="98.0" x2="395.0" y2="113.0" stroke="#ffa500" stroke-width="2" marker-end="url(#ao)"/>
+<path d="M650,187 L650,440 L557,440" fill="none" stroke="#ffa500" stroke-width="2" marker-end="url(#ao)"/>
+<rect x="285.0" y="255.0" width="220" height="60" rx="8" fill="#d9e8f5" stroke="#224466" stroke-width="2"/>
+<text x="395.0" y="294.1" class="t">Knowledge</text>
+<line x1="140.0" y1="185.0" x2="280.2" y2="255.0" stroke="#6c8aa3" stroke-width="2" stroke-dasharray="7 5"/>
+<line x1="395.0" y1="185.0" x2="395.0" y2="255.0" stroke="#6c8aa3" stroke-width="2" stroke-dasharray="7 5"/>
+<line x1="650.0" y1="185.0" x2="509.8" y2="255.0" stroke="#6c8aa3" stroke-width="2" stroke-dasharray="7 5"/>
+</svg>

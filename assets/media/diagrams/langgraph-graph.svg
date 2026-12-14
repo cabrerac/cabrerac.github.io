@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- A LangGraph graph: START, a developer node, a tester node with a conditional edge back to the developer, and END. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 790 510" width="790" height="510">
+<defs><style type="text/css"><![CDATA[
+ text { font-family:Segoe UI, Helvetica, Arial, sans-serif; fill:#224466; }
+ .t { font-size:26px; font-weight:600; text-anchor:middle; }
+ .s { font-size:22px; text-anchor:middle; }
+ .x { font-size:18px; text-anchor:middle; }
+ .b { font-size:30px; font-weight:700; text-anchor:middle; }
+ .l { text-anchor:start; }
+ .e { text-anchor:end; }
+]]></style>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#224466"/></marker>
+<marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffa500"/></marker>
+<marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6c8aa3"/></marker>
+</defs>
+<rect x="30.0" y="227.0" width="120" height="56" rx="8" fill="#e8f0f8" stroke="#224466" stroke-width="2"/>
+<text x="90.0" y="261.3" class="x">START</text>
+<rect x="205.0" y="223.0" width="150" height="64" rx="8" fill="#d9e8f5" stroke="#224466" stroke-width="2"/>
+<text x="280.0" y="262.7" class="s">developer</text>
+<rect x="425.0" y="223.0" width="150" height="64" rx="8" fill="#d9e8f5" stroke="#224466" stroke-width="2"/>
+<text x="500.0" y="262.7" class="s">tester</text>
+<rect x="645.0" y="227.0" width="110" height="56" rx="8" fill="#e8f0f8" stroke="#224466" stroke-width="2"/>
+<text x="700.0" y="261.3" class="x">END</text>
+<line x1="150.0" y1="255.0" x2="203.0" y2="255.0" stroke="#224466" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="355.0" y1="255.0" x2="423.0" y2="255.0" stroke="#224466" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="575.0" y1="255.0" x2="643.0" y2="255.0" stroke="#ffa500" stroke-width="2" marker-end="url(#ao)"/>
+<path d="M500,287 C500,380 280,380 280,289" fill="none" stroke="#ffa500" stroke-width="2" marker-end="url(#ao)"/>
+</svg>

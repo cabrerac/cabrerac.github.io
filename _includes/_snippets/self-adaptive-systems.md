@@ -28,7 +28,7 @@
             <div class="column vertical-middle text-left" style="width: 50%">
                 <p>A self-adaptive system has two parts (<a href="https://doi.org/10.1002/9781119574910" target="_blank" rel="noopener noreferrer">Weyns, 2020</a>).</p>
                 <ul>
-                    <li><b>Managed system:</b> does the domain work, such as suggesting labels for issues</li>
+                    <li><b>Managed system:</b> does the domain work, such as extracting action items from meeting notes</li>
                     <li><b>Managing system:</b> watches the managed system and adapts it</li>
                     <li><b>Requirement:</b> self-adaptation is a requirement of the product, not an agent of the multi-agent system</li>
                 </ul>

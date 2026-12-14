@@ -1,0 +1,38 @@
+{
+  "notes": [
+    {
+      "id": "M1",
+      "title": "Project kickoff",
+      "date": "2027-02-01",
+      "text": "Project kickoff, 1 February 2027.\nAlex will draft the project plan by 2027-02-05.\nSam will set up the shared folder by 2027-02-03.\nThe team discussed the risks of the timeline, and no action was assigned.\nTODO(Jordan): book the kickoff room by 2027-02-02.\n"
+    },
+    {
+      "id": "M2",
+      "title": "Sprint planning",
+      "date": "2027-02-08",
+      "text": "Sprint planning, 8 February 2027.\nRiley: prepare the demo script by 2027-02-12.\nAlex will review the budget draft by 2027-02-10.\nWe agreed that the sprint goal is the login page.\nAction: Sam to update the test data by 2027-02-11.\n"
+    },
+    {
+      "id": "M3",
+      "title": "Retrospective",
+      "date": "2027-02-15",
+      "text": "Retrospective, 15 February 2027.\nThe retrospective went well and everybody shared one lesson.\nJordan will write the retrospective summary by 2027-02-17.\nTODO(Riley): schedule the next retrospective by 2027-02-19.\n"
+    }
+  ],
+  "expected": {
+    "M1": [
+      {"action": "draft the project plan", "owner": "Alex", "due": "2027-02-05"},
+      {"action": "set up the shared folder", "owner": "Sam", "due": "2027-02-03"},
+      {"action": "book the kickoff room", "owner": "Jordan", "due": "2027-02-02"}
+    ],
+    "M2": [
+      {"action": "prepare the demo script", "owner": "Riley", "due": "2027-02-12"},
+      {"action": "review the budget draft", "owner": "Alex", "due": "2027-02-10"},
+      {"action": "update the test data", "owner": "Sam", "due": "2027-02-11"}
+    ],
+    "M3": [
+      {"action": "write the retrospective summary", "owner": "Jordan", "due": "2027-02-17"},
+      {"action": "schedule the next retrospective", "owner": "Riley", "due": "2027-02-19"}
+    ]
+  }
+}

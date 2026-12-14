@@ -1,0 +1,26 @@
+{
+  "description": "Simulated user reviews of the actions extracted by the tracker, one row per extracted action, grouped in windows of five.",
+  "window_size": 5,
+  "reviews": [
+    {"window": 1, "note": "M1", "edited": false, "field": null},
+    {"window": 1, "note": "M1", "edited": false, "field": null},
+    {"window": 1, "note": "M1", "edited": true, "field": "due"},
+    {"window": 1, "note": "M2", "edited": false, "field": null},
+    {"window": 1, "note": "M2", "edited": false, "field": null},
+    {"window": 2, "note": "M2", "edited": true, "field": "owner"},
+    {"window": 2, "note": "M3", "edited": true, "field": "due"},
+    {"window": 2, "note": "M3", "edited": false, "field": null},
+    {"window": 2, "note": "M1", "edited": true, "field": "action"},
+    {"window": 2, "note": "M2", "edited": false, "field": null},
+    {"window": 3, "note": "M3", "edited": false, "field": null},
+    {"window": 3, "note": "M1", "edited": true, "field": "due"},
+    {"window": 3, "note": "M2", "edited": false, "field": null},
+    {"window": 3, "note": "M3", "edited": false, "field": null},
+    {"window": 3, "note": "M1", "edited": false, "field": null},
+    {"window": 4, "note": "M2", "edited": false, "field": null},
+    {"window": 4, "note": "M3", "edited": false, "field": null},
+    {"window": 4, "note": "M1", "edited": false, "field": null},
+    {"window": 4, "note": "M2", "edited": true, "field": "owner"},
+    {"window": 4, "note": "M3", "edited": false, "field": null}
+  ]
+}

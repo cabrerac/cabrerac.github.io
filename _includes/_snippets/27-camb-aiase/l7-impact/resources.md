@@ -20,6 +20,12 @@
 - [Hou, X., et al. (2024). Large Language Models for Software Engineering: A Systematic Literature Review](https://doi.org/10.1145/3695988)
 - [Cabrera, C., et al. (2025). The Systems Engineering Approach in Times of Large Language Models](https://doi.org/10.24251/HICSS.2025.666)
 - [Eloundou, T., et al. (2024). GPTs are GPTs: Labor Market Impact Potential of LLMs](https://doi.org/10.1126/science.adj0998)
+- [Noy, S., and Zhang, W. (2023). Experimental Evidence on the Productivity Effects of Generative Artificial Intelligence](https://doi.org/10.1126/science.adh2586)
 - [Paleyes, A., et al. (2025). Code Roulette: How Prompt Variability Affects LLM Code Generation](https://arxiv.org/abs/2506.10204)
+
+#### Web
+
+- [DOAgent](https://github.com/cabrerac/doagent)
+- [LangGraph](https://github.com/langchain-ai/langgraph)
 
 <!-- end RENDER: -->

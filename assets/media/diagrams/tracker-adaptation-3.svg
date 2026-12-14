@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Action tracker, step 3: the person keeps review and the loop can revert the mode. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 790 510" width="790" height="510">
+<defs><style type="text/css"><![CDATA[
+ text { font-family:Segoe UI, Helvetica, Arial, sans-serif; fill:#224466; }
+ .t { font-size:26px; font-weight:600; text-anchor:middle; }
+ .s { font-size:22px; text-anchor:middle; }
+ .x { font-size:18px; text-anchor:middle; }
+ .b { font-size:30px; font-weight:700; text-anchor:middle; }
+ .l { text-anchor:start; }
+ .e { text-anchor:end; }
+]]></style>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#224466"/></marker>
+<marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffa500"/></marker>
+<marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6c8aa3"/></marker>
+</defs>
+<rect x="15.0" y="80.0" width="130" height="60" rx="8" fill="#d9e8f5" stroke="#224466" stroke-width="2"/>
+<text x="80.0" y="116.3" class="x">notes</text>
+<rect x="180.0" y="80.0" width="140" height="60" rx="8" fill="#d9e8f5" stroke="#224466" stroke-width="2"/>
+<text x="250.0" y="116.3" class="x">tracker</text>
+<rect x="355.0" y="80.0" width="130" height="60" rx="8" fill="#d9e8f5" stroke="#224466" stroke-width="2"/>
+<text x="420.0" y="116.3" class="x">actions</text>
+<line x1="145.0" y1="110.0" x2="178.0" y2="110.0" stroke="#224466" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="320.0" y1="110.0" x2="353.0" y2="110.0" stroke="#224466" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="485.0" y1="110.0" x2="523.0" y2="110.0" stroke="#224466" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="525.0" y="80.0" width="130" height="60" rx="8" fill="#fff4e0" stroke="#ffa500" stroke-width="2"/>
+<text x="590.0" y="116.3" class="x">review</text>
+<circle cx="728.0" cy="93.0" r="11" fill="#fff4e0" stroke="#ffa500" stroke-width="2"/>
+<path d="M708.0,129.0 Q708.0,107.0 728.0,107.0 Q748.0,107.0 748.0,129.0 Z" fill="#fff4e0" stroke="#ffa500" stroke-width="2"/>
+<line x1="706.0" y1="110.0" x2="657.0" y2="110.0" stroke="#224466" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="535.0" y="212.0" width="110" height="56" rx="8" fill="#d9e8f5" stroke="#224466" stroke-width="2"/>
+<text x="590.0" y="246.3" class="x">edits</text>
+<line x1="590.0" y1="140.0" x2="590.0" y2="210.0" stroke="#224466" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="673.0" y="212.0" width="110" height="56" rx="8" fill="#d9e8f5" stroke="#224466" stroke-width="2"/>
+<text x="728.0" y="246.3" class="x">saved</text>
+<rect x="180.0" y="212.0" width="140" height="56" rx="8" fill="#fff4e0" stroke="#ffa500" stroke-width="2"/>
+<text x="250.0" y="246.3" class="x">mode</text>
+<line x1="250.0" y1="212.0" x2="250.0" y2="142.0" stroke="#ffa500" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#ao)"/>
+<line x1="290.0" y1="212.0" x2="395.0" y2="142.0" stroke="#ffa500" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#ao)"/>
+<line x1="640.0" y1="140.0" x2="700.0" y2="210.0" stroke="#224466" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="605.0" y="372.0" width="130" height="56" rx="8" fill="#fff4e0" stroke="#ffa500" stroke-width="2"/>
+<text x="670.0" y="406.3" class="x">Monitor</text>
+<rect x="435.0" y="372.0" width="130" height="56" rx="8" fill="#fff4e0" stroke="#ffa500" stroke-width="2"/>
+<text x="500.0" y="406.3" class="x">Analyse</text>
+<rect x="265.0" y="372.0" width="130" height="56" rx="8" fill="#fff4e0" stroke="#ffa500" stroke-width="2"/>
+<text x="330.0" y="406.3" class="x">Plan</text>
+<rect x="95.0" y="372.0" width="130" height="56" rx="8" fill="#fff4e0" stroke="#ffa500" stroke-width="2"/>
+<text x="160.0" y="406.3" class="x">Execute</text>
+<path d="M590,268 L590,330 L670,330 L670,370" fill="none" stroke="#ffa500" stroke-width="2" marker-end="url(#ao)"/>
+<line x1="605.0" y1="400.0" x2="567.0" y2="400.0" stroke="#ffa500" stroke-width="2" marker-end="url(#ao)"/>
+<line x1="435.0" y1="400.0" x2="397.0" y2="400.0" stroke="#ffa500" stroke-width="2" marker-end="url(#ao)"/>
+<line x1="265.0" y1="400.0" x2="227.0" y2="400.0" stroke="#ffa500" stroke-width="2" marker-end="url(#ao)"/>
+<line x1="160.0" y1="372.0" x2="225.0" y2="270.0" stroke="#ffa500" stroke-width="2" marker-end="url(#ao)"/>
+<rect x="330.0" y="455.0" width="170" height="46" rx="8" fill="#d9e8f5" stroke="#224466" stroke-width="2"/>
+<text x="415.0" y="484.3" class="x">knowledge</text>
+<line x1="470.0" y1="428.0" x2="445.0" y2="455.0" stroke="#6c8aa3" stroke-width="2" stroke-dasharray="7 5"/>
+<line x1="345.0" y1="428.0" x2="385.0" y2="455.0" stroke="#6c8aa3" stroke-width="2" stroke-dasharray="7 5"/>
+<path d="M560,140 L330,236" fill="none" stroke="#ffa500" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#ao)"/>
+</svg>

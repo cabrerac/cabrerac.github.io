@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Action tracker pipeline, step 1: a requirements agent reads the meeting notes, a developer writes the tracker and a tester tests it. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 790 510" width="790" height="510">
+<defs><style type="text/css"><![CDATA[
+ text { font-family:Segoe UI, Helvetica, Arial, sans-serif; fill:#224466; }
+ .t { font-size:26px; font-weight:600; text-anchor:middle; }
+ .s { font-size:22px; text-anchor:middle; }
+ .x { font-size:18px; text-anchor:middle; }
+ .b { font-size:30px; font-weight:700; text-anchor:middle; }
+ .l { text-anchor:start; }
+ .e { text-anchor:end; }
+]]></style>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#224466"/></marker>
+<marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffa500"/></marker>
+<marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6c8aa3"/></marker>
+</defs>
+<rect x="10.0" y="225.0" width="140" height="60" rx="8" fill="#d9e8f5" stroke="#224466" stroke-width="2"/>
+<text x="80.0" y="261.3" class="x">notes</text>
+<rect x="167.0" y="225.0" width="140" height="60" rx="8" fill="#d9e8f5" stroke="#224466" stroke-width="2"/>
+<text x="237.0" y="261.3" class="x">requirements</text>
+<rect x="325.0" y="225.0" width="140" height="60" rx="8" fill="#d9e8f5" stroke="#224466" stroke-width="2"/>
+<text x="395.0" y="261.3" class="x">developer</text>
+<rect x="483.0" y="225.0" width="140" height="60" rx="8" fill="#d9e8f5" stroke="#224466" stroke-width="2"/>
+<text x="553.0" y="261.3" class="x">tester</text>
+<rect x="640.0" y="225.0" width="140" height="60" rx="8" fill="#d9e8f5" stroke="#224466" stroke-width="2"/>
+<text x="710.0" y="261.3" class="x">tracker</text>
+<path d="M69.0,176.0 L84.0,176.0 L91.0,183.0 L91.0,204.0 L69.0,204.0 Z" fill="#ffffff" stroke="#224466" stroke-width="2"/>
+<line x1="73.0" y1="189.0" x2="87.0" y2="189.0" stroke="#224466" stroke-width="1.5"/>
+<line x1="73.0" y1="195.0" x2="87.0" y2="195.0" stroke="#224466" stroke-width="1.5"/>
+<line x1="144.0" y1="255.0" x2="171.0" y2="255.0" stroke="#224466" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="301.0" y1="255.0" x2="329.0" y2="255.0" stroke="#224466" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="459.0" y1="255.0" x2="487.0" y2="255.0" stroke="#224466" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="617.0" y1="255.0" x2="644.0" y2="255.0" stroke="#224466" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="237.0" y1="159.0" x2="237.0" y2="151.0" stroke="#ffa500" stroke-width="2"/>
+<circle cx="237.0" cy="149.0" r="3" fill="#ffa500"/>
+<rect x="217.0" y="159.0" width="40" height="34" rx="8" fill="#fff4e0" stroke="#ffa500" stroke-width="2"/>
+<circle cx="229.0" cy="173.0" r="4" fill="#224466"/>
+<circle cx="245.0" cy="173.0" r="4" fill="#224466"/>
+<line x1="230.0" y1="185.0" x2="244.0" y2="185.0" stroke="#224466" stroke-width="2"/>
+<line x1="395.0" y1="159.0" x2="395.0" y2="151.0" stroke="#ffa500" stroke-width="2"/>
+<circle cx="395.0" cy="149.0" r="3" fill="#ffa500"/>
+<rect x="375.0" y="159.0" width="40" height="34" rx="8" fill="#fff4e0" stroke="#ffa500" stroke-width="2"/>
+<circle cx="387.0" cy="173.0" r="4" fill="#224466"/>
+<circle cx="403.0" cy="173.0" r="4" fill="#224466"/>
+<line x1="388.0" y1="185.0" x2="402.0" y2="185.0" stroke="#224466" stroke-width="2"/>
+<line x1="553.0" y1="159.0" x2="553.0" y2="151.0" stroke="#ffa500" stroke-width="2"/>
+<circle cx="553.0" cy="149.0" r="3" fill="#ffa500"/>
+<rect x="533.0" y="159.0" width="40" height="34" rx="8" fill="#fff4e0" stroke="#ffa500" stroke-width="2"/>
+<circle cx="545.0" cy="173.0" r="4" fill="#224466"/>
+<circle cx="561.0" cy="173.0" r="4" fill="#224466"/>
+<line x1="546.0" y1="185.0" x2="560.0" y2="185.0" stroke="#224466" stroke-width="2"/>
+<line x1="237.0" y1="197.0" x2="237.0" y2="223.0" stroke="#6c8aa3" stroke-width="2" marker-end="url(#ag)"/>
+<line x1="395.0" y1="197.0" x2="395.0" y2="223.0" stroke="#6c8aa3" stroke-width="2" marker-end="url(#ag)"/>
+<line x1="553.0" y1="197.0" x2="553.0" y2="223.0" stroke="#6c8aa3" stroke-width="2" marker-end="url(#ag)"/>
+</svg>
